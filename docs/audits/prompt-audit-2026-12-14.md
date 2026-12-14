@@ -56,13 +56,18 @@ This audit did not run your code or prompts, so it has not measured what any cha
 - `skills/plan-phase-execution/SKILL.md:55` (faible) : conseil `/compact` préchargé dans des sous-agents, qui ne peuvent pas le lancer.
 - `.claude/PLANS.md:117-118` (faible) : liens vers les AP 004 et 005, cassés une fois le fichier copié dans un autre projet.
 
+### H6 et H7 — résolus
+
+- H6 : exception « tâche triviale » supprimée de `conventions-orchestrator` ; MAINa délègue ou propose `/devon`, `/qalvin`, `/docly`.
+- H7 : `parallel-guide` parallélise dans le même checkout sur fichiers disjoints, MAINa relance build et tests après le lot ; worktree seulement à la demande du 👤, qui fusionne.
+
 ### H1 — résolu (option A, appliquée)
 
 QALvin prouve la détection en faussant un mock ou une fixture côté test, sans toucher au code de production (`Qalvin.agent.md` v4.6, `conventions-qa`). Preuve plus faible qu'une mutation du code : choix assumé.
 
 ## Diff proposé
 
-**Appliqués : H1 à H5** (H2 étendu à `Docly.agent.md:40`) et **M1 à M3** (non testés sur tâches réelles). Restent : H6 et H7 (à arbitrer). Les numéros de ligne datent d'avant application.
+**Appliqués : H1 à H5** (H2 étendu à `Docly.agent.md:40`) et **M1 à M3** (non testés sur tâches réelles). **H6 et H7** appliqués après arbitrage (voir ci-dessous). Plus rien en attente, hors points à signaler. Les numéros de ligne datent d'avant application.
 
 Appliquer chaque fichier du bas vers le haut pour garder les numéros de ligne valides. M3 inclut H3 et H4 pour `Docly.agent.md` : prendre M3, ou seulement H3/H4.
 

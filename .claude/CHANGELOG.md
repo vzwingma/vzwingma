@@ -5,6 +5,14 @@
 
 ---
 
+## Audit des prompts — 2026-12-14 (skills)
+
+- `conventions-orchestrator` : suppression de l'exception « tâche triviale » (contredisait la frontière de rôle de MAINa).
+- `parallel-guide` : parallélisation dans le même checkout sur fichiers disjoints ; worktree seulement à la demande
+  du 👤, qui fusionne (MAINa ne modifie pas le code). Aucune version d'agent modifiée.
+
+---
+
 ## AP 006 — 2026-10-15
 
 - Documentation alignée sur la projection vérifiée vers GitHub Copilot CLI uniquement.
