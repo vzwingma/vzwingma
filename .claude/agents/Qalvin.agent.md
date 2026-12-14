@@ -11,7 +11,7 @@ skills:
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.5 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.6 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -123,7 +123,7 @@ Contrôle qualité et validation :
 4. Assurer nettoyage mocks entre tests (pas fuite état)
 5. Revoir tests pour clarté maintenabilité
 6. Confirmer cas limites inclus dans suite tests
-7. Valider tests détectent régressions (ex: casser code assurer tests échouent)
+7. Valider tests détectent régressions (ex: fausser un mock ou une fixture, vérifier que les tests échouent)
 
 Cadre de prise de décision :
 
@@ -156,7 +156,7 @@ Quand invoqué pour exécuter **Phase** **Plan d'Action**:
 
 - Tests exécutés : commande + résultat (nombre de tests, échecs)
 - Couverture du code modifié vs seuil des conventions (`conventions-qa`, défaut ≥ 80 %)
-- **Détection de régression** démontrée : casser volontairement le comportement testé → au moins un test échoue (puis rétablir)
+- **Détection de régression** démontrée : fausser temporairement un mock ou une fixture côté test → au moins un test échoue (puis rétablir). Ne jamais modifier le code de production ; si aucun mock ni fixture ne s'y prête, le noter dans `risks`
 - Tests ignorés / désactivés : listés avec raison
 
 ### Relais après phase
