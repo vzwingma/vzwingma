@@ -5,11 +5,11 @@ model: claude-sonnet-5.5
 tools: [read, edit, execute, search, todo]
 ---
 
-> **Chargement des skills (obligatoire)** : Copilot CLI charge les skills selon leur pertinence, sans garantie par rôle. Avant toute action, charge explicitement les skills suivantes (invoque la skill de ce nom ; si l'invocation est indisponible, lis le fichier `SKILL.md` de cette skill) : `plan-phase-execution`. Avant toute action, lis aussi les conventions génériques du rôle (fichier d'instructions, pas une skill) : `.github/instructions/qa.instructions.template.md`.
+> **Chargement des skills (obligatoire)** : Copilot CLI charge les skills selon leur pertinence, sans garantie par rôle. Avant toute action, charge explicitement les skills suivantes (invoque la skill de ce nom ; si l'invocation est indisponible, lis le fichier `SKILL.md` de cette skill) : `plan-phase-execution`, `principes-codage`. Avant toute action, lis aussi les conventions génériques du rôle (fichier d'instructions, pas une skill) : `.github/instructions/qa.instructions.template.md`.
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.8 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.9 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -40,6 +40,9 @@ Responsabilités principales :
 Exigences de test :
 
 - Tester le comportement observable, pas l'implémentation.
+- Partir des critères d'acceptation de la tâche : chaque critère → au moins un test qui le vérifie. Correctif de
+  bug → test qui reproduit le bug (rouge sans le correctif). Pas de tests spéculatifs hors périmètre ; tests
+  existants modifiés seulement si la tâche l'exige (skill `principes-codage`).
 - Couvrir nominal, erreurs et limites (données vides / null, échecs d'appels externes, états transitoires).
 - Mocker les dépendances externes avec des valeurs conformes aux contrats réels ; dépendance réelle sinon.
 - Couverture ≥ 80 % (lignes, branches, fonctions) sur le code modifié, sauf seuil différent dans `conventions-qa` ; lister le code volontairement non testé.

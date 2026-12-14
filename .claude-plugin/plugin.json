@@ -3,11 +3,19 @@
   "name": "vzw-agents",
   "displayName": "Harnais multi-agents (MAINa)",
   "description": "Agents communs MAINa, ARCos, DEVon, QALvin et DOCly, skills d'orchestration (plans d'action, gates humains, ADR) et garde-fou PreToolUse.",
-  "author": { "name": "vzwingma", "url": "https://github.com/vzwingma" },
+  "author": {
+    "name": "vzwingma",
+    "url": "https://github.com/vzwingma"
+  },
   "homepage": "https://github.com/vzwingma/vzwingma/tree/main-ai",
   "repository": "https://github.com/vzwingma/vzwingma",
   "license": "MIT",
-  "keywords": ["agents", "orchestration", "multi-agents", "workflow"],
+  "keywords": [
+    "agents",
+    "orchestration",
+    "multi-agents",
+    "workflow"
+  ],
   "agents": [
     "./.claude/agents/Maina.agent.md",
     "./.claude/agents/Arcos.agent.md",
@@ -27,6 +35,7 @@
     "./.claude/skills/parallel-guide",
     "./.claude/skills/plan-creation",
     "./.claude/skills/plan-phase-execution",
+    "./.claude/skills/principes-codage",
     "./.claude/skills/qalvin",
     "./.claude/skills/update-harness"
   ],

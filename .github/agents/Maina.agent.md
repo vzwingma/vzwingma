@@ -10,7 +10,7 @@ tools: [agent, read, search, edit, execute, todo]
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.6 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.7 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/README.md`](../README.md)
 
 ## 🚀 Mode d'exécution
@@ -51,7 +51,8 @@ Quand utilisateur demande aide (`/maina-help`, `@MAINa /maina-help`) : invoquer 
 
 Séquence nominale :
 
-1. **Intake MAINa** — clarifier besoin + critères acceptation, identifier contraintes
+1. **Intake MAINa** — clarifier besoin + critères acceptation **vérifiables** (« que ça marche » → test, commande
+   ou contrôle observable), expliciter hypothèses et interprétations possibles, identifier contraintes
 2. **Analyse solutions (🟠 ARCos)** — ≥ 2 options comparées + recommandation motivée
 3. **Gate #0** — 👤 choisit la solution
 4. **Plan d'Action (⚫ MAINa)** — plan complet persisté (skill `plan-creation`) + ADR `Proposée` si décision majeure

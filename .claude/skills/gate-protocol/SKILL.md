@@ -55,6 +55,9 @@ user-invocable: false
 2. Joindre au gate une synthèse : findings **bloquants** (bug, faille) / **non bloquants** (qualité).
 3. Finding bloquant → recommander `AJUSTER` (DEVon corrige) ; ne pas le masquer.
 <!-- /claude-only -->
+
+Contrôle du diff (skill `principes-codage`) : chaque fichier ou bloc modifié se rattache à une tâche de la phase.
+Reformatage, refactorisation voisine ou fonctionnalité non demandée → finding non bloquant, à retirer si 👤 le demande.
 <!-- copilot-only
 Lancer une revue de code Copilot sur le diff de la phase si disponible et joindre la synthèse (findings bloquants / non bloquants).
 -->

@@ -12,7 +12,8 @@ Le plugin apporte, sans rien copier dans les projets :
 - les 5 agents communs : `vzw-agents:MAINa`, `vzw-agents:ARCos`, `vzw-agents:DEVon`, `vzw-agents:QALvin`, `vzw-agents:DOCly` ;
 - les skills génériques (toutes sauf `conventions-*`) : `/vzw-agents:maina`, `/vzw-agents:arcos`, `/vzw-agents:devon`, `/vzw-agents:qalvin`, `/vzw-agents:docly`,
   `/vzw-agents:maina-help`, `/vzw-agents:init-harness`, `/vzw-agents:update-harness`, plus les procédures préchargées
-  (`plan-creation`, `plan-phase-execution`, `gate-protocol`, `parallel-guide`, `adr-writing`) ;
+  (`plan-creation`, `plan-phase-execution`, `gate-protocol`, `parallel-guide`, `adr-writing`,
+  `principes-codage`) ;
 - le garde-fou `PreToolUse` (`.claude/hooks/hooks.json` → `guard.sh`).
 
 Restent **propres à chaque projet** (créés par `/vzw-agents:init-harness`) : `.claude/CLAUDE.md`, les skills

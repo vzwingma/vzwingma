@@ -5,11 +5,11 @@ model: claude-sonnet-5.5
 tools: [read, edit, execute, search, todo]
 ---
 
-> **Chargement des skills (obligatoire)** : Copilot CLI charge les skills selon leur pertinence, sans garantie par rôle. Avant toute action, charge explicitement les skills suivantes (invoque la skill de ce nom ; si l'invocation est indisponible, lis le fichier `SKILL.md` de cette skill) : `plan-phase-execution`. Avant toute action, lis aussi les conventions génériques du rôle (fichier d'instructions, pas une skill) : `.github/instructions/dev.instructions.template.md`.
+> **Chargement des skills (obligatoire)** : Copilot CLI charge les skills selon leur pertinence, sans garantie par rôle. Avant toute action, charge explicitement les skills suivantes (invoque la skill de ce nom ; si l'invocation est indisponible, lis le fichier `SKILL.md` de cette skill) : `plan-phase-execution`, `principes-codage`. Avant toute action, lis aussi les conventions génériques du rôle (fichier d'instructions, pas une skill) : `.github/instructions/dev.instructions.template.md`.
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.6 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.7 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -54,6 +54,10 @@ Responsabilités principales :
 Attendu :
 
 - Reprendre style, nommage, gestion d'erreurs et utilitaires du code existant ; détail non spécifié → aligner sur l'existant.
+- Skill `principes-codage` (à charger) : hypothèses énoncées avant de coder ; minimum de code, sans fonctionnalité,
+  abstraction ni configuration non demandées ; diff chirurgical (ni reformatage ni refactorisation voisine, code mort
+  signalé, seuls les orphelins créés par la tâche retirés). Chaque ligne modifiée se rattache à une tâche `T*.*`.
+- Tâche en plusieurs étapes → plan bref `étape → vérif` avant de coder.
 - Build, lint et tests existants verts (commandes : conventions projet). Code testable, sans écrire les tests.
 - Bug préexistant : corriger seulement s'il bloque la tâche, sinon le signaler.
 - Avant de rendre : relire le périmètre et les critères d'acceptation de la tâche.

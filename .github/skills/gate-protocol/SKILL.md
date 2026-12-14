@@ -41,6 +41,9 @@ demander explicitement « Gate #N — <objet> : GO / AJUSTER / STOP ? » et atte
 
 ## Revue automatique avant Gate #2
 
+
+Contrôle du diff (skill `principes-codage`) : chaque fichier ou bloc modifié se rattache à une tâche de la phase.
+Reformatage, refactorisation voisine ou fonctionnalité non demandée → finding non bloquant, à retirer si 👤 le demande.
 Lancer une revue de code Copilot sur le diff de la phase si disponible et joindre la synthèse (findings bloquants / non bloquants).
 
 ---
