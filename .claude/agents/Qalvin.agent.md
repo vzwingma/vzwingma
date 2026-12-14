@@ -7,11 +7,12 @@ tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill
 skills:
   - conventions-qa
   - plan-phase-execution
+  - vzw-agents:plan-phase-execution
 ---
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.7 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.8 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

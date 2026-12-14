@@ -84,7 +84,8 @@ foreach ($file in Get-ChildItem (Join-Path $claude 'agents') -Filter '*.agent.md
     elseif ($model -notin $Models -and $model -notmatch '^claude-') { Add-Err "$rel : modèle inconnu '$model'" }
     if (-not $fm.Contains('tools')) { Add-Err "$rel : 'tools' manquant (aucun cloisonnement)" }
     foreach ($s in (Get-ListValue $fm['skills'])) {
-        if ($s -notin $skillNames) { Add-Err "$rel : skill préchargé inexistant '$s'" }
+        # 'vzw-agents:<skill>' = same skill when the harness is loaded as the plugin (.claude-plugin/plugin.json)
+        if (($s -replace '^vzw-agents:', '') -notin $skillNames) { Add-Err "$rel : skill préchargé inexistant '$s'" }
     }
 
     $version = $null

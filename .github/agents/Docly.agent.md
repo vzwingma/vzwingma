@@ -9,7 +9,7 @@ tools: [read, edit, search]
 
 # Instructions de l'agent 🟣 DOCly — Documentation Agent
 
-> **Version** : v4.6 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.7 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/README.md`](../README.md)
 
 ## 📂 Spécificités projet

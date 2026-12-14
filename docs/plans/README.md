@@ -15,7 +15,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
-| — | Aucun plan actif | — | — |
+| 007 | [Distribution du harnais en plugin Claude Code](007_plugin-claude.plan.md) | 🟡 En revue | 2026-12-14 |
 
 ---
 

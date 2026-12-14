@@ -9,7 +9,7 @@ tools: [read, search, web]
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.8 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.9 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.github/README.md`](../README.md)
 
 ## 📂 Spécificités projet

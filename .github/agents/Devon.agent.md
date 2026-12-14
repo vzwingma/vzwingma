@@ -9,7 +9,7 @@ tools: [read, edit, execute, search, todo]
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.5 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.6 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/README.md`](../README.md)
 
 ## 📂 Spécificités projet

@@ -48,6 +48,7 @@ le chargement de ses skills. Les conventions sont projetées vers
 
 ---
 
+
 ## 🚀 Quick Start : reutiliser le sous-arbre `.github/`
 
 ### Etape 1 : Copier les artefacts utiles
