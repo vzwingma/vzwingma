@@ -75,6 +75,7 @@ Chaque agent lit son fichier `.github/instructions/<rôle>.instructions.md` (`or
 | `plan-phase-execution` | procédure (agents) | Exécution de phase, rapport avec preuves, bloc `handoff` |
 | `adr-writing` | procédure (ARCos, DOCly) | Rédaction ADR, cycle de vie du statut |
 | `parallel-guide` | procédure | Parallélisation au sein d'une phase |
+| `principes-codage` | principes (ARCos, DEVon, QALvin) | Hypothèses explicites, simplicité, diff chirurgical, critères vérifiables |
 
 ### Commandes
 

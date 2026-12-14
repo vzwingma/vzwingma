@@ -37,7 +37,7 @@ le chargement de ses skills. Les conventions sont projetées vers
 │   ├── Devon.agent.md                   # Implementation
 │   ├── Qalvin.agent.md                  # Tests
 │   └── Docly.agent.md                   # Documentation
-├── skills/                              # 18 skills : procédures, conventions, commandes
+├── skills/                              # 19 skills : procédures, conventions, commandes
 ├── CHANGELOG.md                         # Historique des versions des agents
 ├── PLANS.md                             # Guide des Plans d'Action
 ├── README.md                            # Ce fichier

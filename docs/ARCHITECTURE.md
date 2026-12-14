@@ -91,7 +91,7 @@ et `Skill` sont signalés et non projetés. ARCos reçoit `[read, search, web]`.
 `opus` → `claude-opus-5.5` et `sonnet` → `claude-sonnet-5.5`; un modèle inconnu peut avertir, revenir au
 défaut et conserver un code `0`.
 
-La CLI lit `.github/skills/` et `.claude/skills/`, avec priorité `.github/` à nom identique. Les 18 skills
+La CLI lit `.github/skills/` et `.claude/skills/`, avec priorité `.github/` à nom identique. Les 19 skills
 sont chargées selon pertinence, non de façon déterministe ; chaque profil généré porte une consigne explicite.
 Les conventions deviennent `.github/instructions/<role>.instructions.template.md`. Le champ `agents` de
 MAINa reste informatif et non vérifié.
@@ -132,10 +132,10 @@ MAINa reste informatif et non vérifié.
 
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
-| ⚫ MAINa | `Maina.agent.md` | v1.6 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
-| 🟠 ARCos | `Arcos.agent.md` | v4.9 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.6 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.8 | `sonnet` | Tests et couverture |
+| ⚫ MAINa | `Maina.agent.md` | v1.7 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
+| 🟠 ARCos | `Arcos.agent.md` | v4.10 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
+| 🔵 DEVon | `Devon.agent.md` | v4.7 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.9 | `sonnet` | Tests et couverture |
 | 🟣 DOCly | `Docly.agent.md` | v4.7 | `sonnet` | Documentation, ADR |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).
@@ -146,7 +146,7 @@ Les sous-agents n'ont pas accès à `AskUserQuestion` : ils remontent leurs ques
 
 | Catégorie | Skills | Chargement |
 |---|---|---|
-| Procédures | `plan-creation`, `plan-phase-execution`, `gate-protocol`, `adr-writing`, `parallel-guide` | Claude : préchargées par les agents concernés ; Copilot CLI : chargement selon pertinence + consigne explicite |
+| Procédures | `plan-creation`, `plan-phase-execution`, `gate-protocol`, `adr-writing`, `parallel-guide`, `principes-codage` | Claude : préchargées par les agents concernés ; Copilot CLI : chargement selon pertinence + consigne explicite |
 | Conventions projet | `conventions-orchestrator`, `-architect`, `-dev`, `-qa`, `-doc` | Claude : préchargées par le rôle ; Copilot CLI : templates projetés par `/init-harness` |
 | Commandes | `/maina`, `/arcos`, `/devon`, `/qalvin`, `/docly`, `/maina-help`, `/init-harness`, `/update-harness` | Utilisateur uniquement (`disable-model-invocation: true`) |
 

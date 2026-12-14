@@ -120,7 +120,7 @@ identifiant de catalogue, parité des skills, consigne de chargement et interdic
 `scripts/Harness-Paths.psm1` applique les exclusions avant récursion (`.git`, `node_modules`, `dist`,
 `.claude/worktrees` et entrées de dossier de `.copilotignore`) ; globs et négations non interprétables sont
 signalés, pas appliqués.
-Compatible Windows PowerShell 5.1 et PowerShell 7. Affiche l'inventaire de 5 agents et 18 skills.
+Compatible Windows PowerShell 5.1 et PowerShell 7. Affiche l'inventaire de 5 agents et 19 skills.
 
 ```bash
 .\scripts\check-harness.ps1             # complet

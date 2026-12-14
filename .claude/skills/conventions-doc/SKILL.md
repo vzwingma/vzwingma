@@ -25,7 +25,7 @@ user-invocable: false
 
 ### `.claude/skills/` (procédures partagées)
 Mettre à jour si les procédures changent (cohérence avec `.claude/PLANS.md`) :
-`plan-creation`, `plan-phase-execution`, `parallel-guide`, `adr-writing`.
+`plan-creation`, `plan-phase-execution`, `parallel-guide`, `adr-writing`, `principes-codage`.
 
 ## Conventions
 

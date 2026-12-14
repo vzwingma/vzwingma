@@ -15,7 +15,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
-| 007 | [Distribution du harnais en plugin Claude Code](007_plugin-claude.plan.md) | 🟡 En revue | 2026-12-14 |
+| — | Aucun plan actif | — | — |
 
 ---
 
@@ -25,6 +25,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
+| 007 | [Distribution du harnais en plugin Claude Code](007_plugin-claude.plan.md) | ✅ Complété | 2026-12-14 |
 | 006 | [Compatibilité Copilot du harnais Claude-first](006_compatibilite-copilot.plan.md) | ✅ Complété — cible GitHub Copilot CLI seule | 2026-10-15 |
 | 005 | [Refonte « Claude-first » du harnais](005_claude-first.plan.md) | ✅ Complété | 2026-10-15 |
 | 004 | [Analyse critique & remédiation infra agents](004_analyse-critique-infra-agents.plan.md) | ✅ Complété | 2026-06-30 |

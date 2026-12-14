@@ -5,6 +5,15 @@
 
 ---
 
+## Principes de codage — 2026-12-14
+
+- Nouveau skill `principes-codage`, adapté des Karpathy Guidelines (MIT) : hypothèses explicites avant d'agir,
+  simplicité d'abord, modifications chirurgicales, exécution pilotée par des critères vérifiables. Préchargé par
+  ARCos, DEVon et QALvin ; ajouté au plugin `vzw-agents`.
+- `plan-creation` : critères et tâches vérifiables (`→ vérif : …`). `gate-protocol` : contrôle du diff avant Gate #2.
+
+---
+
 ## Plugin `vzw-agents` — 2026-12-14
 
 - Le dépôt devient un **plugin GitHub Copilot** (`.claude-plugin/plugin.json`) et une **marketplace** (`vzwingma`,
@@ -44,6 +53,7 @@
 - **v1.3 → v1.4** : Ajout lecture `.github/instructions/orchestrator.instructions.md` au démarrage pour appliquer les spécificités projet MAINa.
 - **v1.4 → v1.5** (AP 005 P2-P8) : Frontmatter natif (`model: opus`, `tools` explicites dont `AskUserQuestion`/`Agent`/`SendMessage`, `skills: [plan-creation]`, `color`) ; retrait `applyTo`/`agents`. Conçu pour tourner en **agent principal** de session : un sous-agent n'a pas `AskUserQuestion` → gates impossibles. Gates numérotés #0→#4 et consignés dans le « Journal des gates » ; questions des sous-agents relayées via section `❓ Questions pour 👤` ; plus de parallélisation entre phases séparées par un gate. Version sortie de la description. P3 : préchargement skill `conventions-orchestrator` (remplace la lecture de `.github/instructions/orchestrator.instructions.md`). P5 : skill `gate-protocol` préchargé (preuves par gate, revue `/code-review` + `/security-review` avant Gate #2, GO/AJUSTER/STOP, journal) ; délégations exigeant le bloc `handoff` ; ADR `Proposée` avant Gate #1, `Acceptée` au GO. P8 : Plans d'Action dans `docs/plans/` (ADR 004).
 - **v1.5 → v1.6** (plugin `vzw-agents`, 2026-12-14) : Lancement et délégation documentés en plugin (`claude --agent vzw-agents:MAINa`, `subagent_type` `vzw-agents:<Agent>`) ; skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:`.
+- **v1.6 → v1.7** (principes de codage, 2026-12-14) : Intake : critères d'acceptation vérifiables, hypothèses et interprétations explicitées (skill `principes-codage`).
 
 ---
 
@@ -71,6 +81,7 @@
 - **v4.6 → v4.7** : Élagage (214 → ~110 lignes) — fusion des 5 restatements du workflow (Coordination/Séquencement/Points contrôle/Cas limites), suppression des sections « Découpage travail » + « Tâches DEVon/QALvin/DOCly » du format de sortie (résidu du modèle créateur-de-plan). Corps aligné sur le frontmatter : ARCos = analyse + conception + découpage candidat en entrée à MAINa. Workflow global renvoyé à `.github/README.md` (source unique).
 - **v4.7 → v4.8** (AP 005 P2-P8) : Frontmatter natif (`model: opus`, `effort: high`, outils **lecture seule** `Read, Grep, Glob, WebFetch, WebSearch, Skill`, `skills: [adr-writing, plan-phase-execution]`) ; retrait `applyTo`/`agents`. Pas de `memory` (activerait Write/Edit). Pas d'échange direct avec 👤 : questions + point de décision rendus à MAINa (Gate #0). Rapport de phase rendu à MAINa qui l'écrit. P3 : préchargement skill `conventions-architect` (remplace la lecture de `.github/instructions/architect.instructions.md`), section parallélisation → skill `parallel-guide`. P5 : bloc `handoff` en fin de réponse. P8 : Plans d'Action dans `docs/plans/` (ADR 004).
 - **v4.8 → v4.9** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
+- **v4.9 → v4.10** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé ; interprétations et hypothèses explicitées ; option la plus simple toujours comparée ; flexibilité seulement si demandée.
 
 ---
 
@@ -92,6 +103,7 @@
 - **v4.3 → v4.4** (AP 005 P2-P5) : Frontmatter natif (`model: sonnet`, `tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill`, `skills: [plan-phase-execution]`) ; retrait `applyTo`/`agents`. Tâches reçues du Plan d'Action (MAINa) ; preuve exigée (build + lint + tests existants) ; relais DOCly après Gate #3 uniquement ; questions via `❓ Questions pour 👤`. P3 : préchargement skill `conventions-dev` (remplace la lecture de `.github/instructions/dev.instructions.md`), section parallélisation → skill `parallel-guide`. P5 : relais via bloc `handoff` (preuves build/lint/tests).
 - **v4.4 → v4.5** (audit des prompts du 2026-12-14) : méthodologie, checklists et cas génériques condensés en une liste d'attendus et le livrable.
 - **v4.5 → v4.6** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
+- **v4.6 → v4.7** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé : minimum de code, diff chirurgical rattaché aux tâches, plan `étape → vérif`.
 
 ---
 
@@ -116,6 +128,7 @@
 - **v4.5 → v4.6** (audit des prompts 2026-12-14) : détection de régression prouvée en faussant un mock ou une fixture côté test ; l'ancienne consigne (casser le code de production) contredisait la frontière de rôle de QALvin.
 - **v4.6 → v4.7** (audit des prompts du 2026-12-14) : tutoriel de test générique (orienté front) condensé en exigences de test ; preuves avant handoff inchangées.
 - **v4.7 → v4.8** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
+- **v4.8 → v4.9** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé : un test par critère d'acceptation, test qui reproduit le bug, pas de tests spéculatifs.
 
 ---
 

@@ -8,11 +8,13 @@ skills:
   - conventions-dev
   - plan-phase-execution
   - vzw-agents:plan-phase-execution
+  - principes-codage
+  - vzw-agents:principes-codage
 ---
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.6 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.7 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -63,6 +65,10 @@ Responsabilités principales :
 Attendu :
 
 - Reprendre style, nommage, gestion d'erreurs et utilitaires du code existant ; détail non spécifié → aligner sur l'existant.
+- Skill `principes-codage` (préchargé) : hypothèses énoncées avant de coder ; minimum de code, sans fonctionnalité,
+  abstraction ni configuration non demandées ; diff chirurgical (ni reformatage ni refactorisation voisine, code mort
+  signalé, seuls les orphelins créés par la tâche retirés). Chaque ligne modifiée se rattache à une tâche `T*.*`.
+- Tâche en plusieurs étapes → plan bref `étape → vérif` avant de coder.
 - Build, lint et tests existants verts (commandes : conventions projet). Code testable, sans écrire les tests.
 - Bug préexistant : corriger seulement s'il bloque la tâche, sinon le signaler.
 - Avant de rendre : relire le périmètre et les critères d'acceptation de la tâche.

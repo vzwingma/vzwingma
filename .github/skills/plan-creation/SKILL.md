@@ -12,7 +12,8 @@ description: "Procédure de création, validation et lancement d'un Plan d'Actio
 
 ## Avant de créer un plan
 
-1. **Clarifier problème / objectif** — besoin, critères de succès mesurables, contraintes.
+1. **Clarifier problème / objectif** — besoin, critères de succès mesurables, contraintes. Chaque critère est
+   vérifiable (test, commande ou contrôle observable) : « que ça marche » n'est pas un critère.
 2. **Gate #0 franchi** — solution choisie par 👤 parmi l'analyse 🟠 ARCos (≥ 2 options).
 3. **Structurer** — phases logiques, dépendances, agent responsable de chaque tâche.
 
@@ -105,6 +106,6 @@ Après phase signalée complétée :
 - [ ] Titre explicite + objectif mesurable
 - [ ] Solution retenue (Gate #0) rappelée
 - [ ] 3-6 phases avec dépendances claires, alignées sur les gates
-- [ ] Chaque tâche : numéro, agent, fichiers, scope, critère d'acceptation
+- [ ] Chaque tâche : numéro, agent, fichiers, scope, critère d'acceptation vérifiable (`→ vérif : …`)
 - [ ] Critères de succès globaux (5-7 items)
 - [ ] Journal des gates initialisé

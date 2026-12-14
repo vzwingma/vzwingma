@@ -5,7 +5,7 @@
 ---
 
 **Date :** 2026-12-14
-**Statut :** Proposée (acceptée à la fusion de la PR du Plan d'Action 007)
+**Statut :** Acceptée (PR #21 et #22 fusionnées, 2026-12-14)
 **Décideurs :** 👤 Développeur humain
 
 ---

@@ -1,6 +1,6 @@
 # Plan d'Action 007 — Distribution du harnais en plugin Claude Code
 
-**Statut :** 🟡 En revue (PR vers `main-ai`) · **Date :** 2026-12-14 · **ADR :** [006](../adr/006-distribution-plugin.md)
+**Statut :** ✅ Complété (PR #21 et #22 fusionnées) · **Date :** 2026-12-14 · **ADR :** [006](../adr/006-distribution-plugin.md)
 
 ## Objectif
 
@@ -29,4 +29,4 @@ Rendre les 5 agents communs et leurs skills installables comme plugin Claude Cod
 | Gate | Décision | Date |
 |---|---|---|
 | Nom du plugin | `vzw-agents` (choix 👤) | 2026-12-14 |
-| Fusion PR | en attente 👤 | — |
+| Fusion PR | ✅ GO (#21 vers `main-ai`, #22 vers `main`) | 2026-12-14 |
