@@ -7,14 +7,17 @@ description: "Initialise le harnais multi-agents dans un projet (nouveau ou exis
 
 Consignes de l'utilisateur (optionnel) : $ARGUMENTS
 
-> **Prérequis** (copiés depuis le dépôt transverse) : `.github/agents/` (5 agents), `.github/skills/`,
-> `.github/PLANS.md`, `.github/copilot-instructions.template.md`,
-> `docs/ARCHITECTURE.template.md`, `docs/adr/ADR-TEMPLATE.md`.
-> Absents → lister les fichiers manquants et s'arrêter.
+> **Source des modèles** (`<src>` ci-dessous) :
+> - **plugin `vzw-agents`** (recommandé) : `${CLAUDE_PLUGIN_ROOT}` — agents, skills génériques et garde-fou viennent
+>   du plugin : ne **pas** les copier dans le projet ;
+> - **copie du dépôt transverse** : racine du projet, avec `.github/agents/` (5 agents) et `.github/skills/` copiés.
+>
+> Modèles requis dans `<src>` : `.github/PLANS.md`, `.github/copilot-instructions.template.md`, `.github/skills/conventions-*/`,
+> `docs/ARCHITECTURE.template.md`, `docs/adr/ADR-TEMPLATE.md`. Absents → lister les fichiers manquants et s'arrêter.
 
 ## 1. Détecter l'état du projet
 
-- **Nouveau** : pas de `.github/copilot-instructions.md` → partir de `.github/copilot-instructions.template.md`.
+- **Nouveau** : pas de `.github/copilot-instructions.md` → partir de `<src>/.github/copilot-instructions.template.md`.
 - **Existant** : `.github/copilot-instructions.md` présent → **conserver** ses sections projet, ne remplacer que les
   sections génériques (agents, workflow, plans) par celles du template.
 - **Ancien format** : fichiers `.github/instructions/*.instructions.md` présents → reprendre leurs valeurs
@@ -55,8 +58,9 @@ Valeur non déterminable depuis le code → conserver le placeholder et le signa
 
 ## 6. Documentation de base
 
-- `docs/ARCHITECTURE.md` absent → le créer depuis `docs/ARCHITECTURE.template.md` et le remplir.
-- `docs/adr/` absent → le créer avec `ADR-TEMPLATE.md`.
+- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` et le remplir.
+- `docs/adr/` absent → le créer avec `<src>/docs/adr/ADR-TEMPLATE.md`.
+- `.github/PLANS.md` absent → le copier depuis `<src>/.github/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
 
 ## 7. Livrer

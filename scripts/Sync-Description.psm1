@@ -273,7 +273,8 @@ function New-CopilotAgentContent {
     # Claude `skills:` (preloading) is not supported deterministically by Copilot CLI:
     # replaced by an explicit loading notice at the top of the profile; "preloaded" wording removed.
     $body   = Remove-PrechargedWording (ConvertTo-CopilotText $parts.Body)
-    $skills = @(Get-FrontmatterList $src['skills'])
+    # 'vzw-agents:<skill>' = plugin-qualified duplicate of a preloaded skill (Claude plugin only): not projected.
+    $skills = @(Get-FrontmatterList $src['skills'] | Where-Object { $_ -notlike 'vzw-agents:*' })
     if ($skills.Count -gt 0) {
         $body = $nl + $nl + (New-SkillLoadingNotice -Skills $skills) + $nl + $nl + $body.TrimStart([char[]]@("`r", "`n"))
     }

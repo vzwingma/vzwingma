@@ -1,0 +1,17 @@
+{
+  "description": "Garde-fou du harnais (plugin) : bloque commandes destructives, chemins .copilotignore et écritures hors frontière de rôle.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/guard.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -7,11 +7,12 @@ tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill
 skills:
   - conventions-dev
   - plan-phase-execution
+  - vzw-agents:plan-phase-execution
 ---
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.5 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.6 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

@@ -4,6 +4,7 @@ Bienvenue ! Ce dépôt contient les **templates et agents réutilisables** pour 
 
 ---
 
+
 ## ⚡ TL;DR — 3 Étapes Rapides
 
 Si vous avez un **nouveau projet** et voulez initialiser Copilot rapidement :

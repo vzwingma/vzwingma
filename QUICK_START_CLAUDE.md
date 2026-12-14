@@ -4,6 +4,16 @@ Bienvenue ! Ce dépôt contient les **templates et agents réutilisables** pour 
 
 ---
 
+<!-- claude-only -->
+## 🔌 Recommandé : installer le plugin `vzw-agents`
+
+Agents, skills génériques et garde-fou sans copie de fichiers, en local et dans le cloud : voir
+[`PLUGIN.md`](PLUGIN.md). Puis lancer `/vzw-agents:init-harness` dans le projet. La copie manuelle ci-dessous
+reste possible.
+
+---
+<!-- /claude-only -->
+
 ## ⚡ TL;DR — 3 Étapes Rapides
 
 Si vous avez un **nouveau projet** et voulez initialiser Claude rapidement :

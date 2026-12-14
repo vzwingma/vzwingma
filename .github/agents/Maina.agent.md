@@ -10,7 +10,7 @@ tools: [agent, read, search, edit, execute, todo]
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.5 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.6 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/README.md`](../README.md)
 
 ## 🚀 Mode d'exécution

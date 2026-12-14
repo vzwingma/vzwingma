@@ -19,6 +19,8 @@ Répondre à `/maina-help` avec les sections ci-dessous, sans lancer de travail.
 **Lancer MAINa** (gates interactifs) :
 - `claude --agent MAINa` — MAINa devient l'agent principal de la session ;
 - ou `/maina <besoin>` — la session courante adopte le protocole MAINa.
+- harnais installé comme plugin : `claude --agent vzw-agents:MAINa` ou `/vzw-agents:maina <besoin>` ; les commandes
+  et agents prennent le préfixe `vzw-agents:` (`/vzw-agents:arcos`, `vzw-agents:DEVon`…).
 
 En sous-agent, MAINa ne peut pas interroger 👤 : ne pas le déléguer via l'outil `Agent`.
 <!-- /claude-only -->

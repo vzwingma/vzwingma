@@ -9,7 +9,7 @@ tools: [read, edit, execute, search, todo]
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.7 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.8 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/README.md`](../README.md)
 
 ## 📂 Spécificités projet

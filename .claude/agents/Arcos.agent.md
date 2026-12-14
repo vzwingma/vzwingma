@@ -8,12 +8,14 @@ tools: Read, Grep, Glob, WebFetch, WebSearch, Skill
 skills:
   - conventions-architect
   - adr-writing
+  - vzw-agents:adr-writing
   - plan-phase-execution
+  - vzw-agents:plan-phase-execution
 ---
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.8 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.9 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
