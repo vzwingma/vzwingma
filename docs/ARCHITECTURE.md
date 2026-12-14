@@ -134,9 +134,9 @@ MAINa reste informatif et non vérifié.
 |---|---|---|---|---|
 | ⚫ MAINa | `Maina.agent.md` | v1.5 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
 | 🟠 ARCos | `Arcos.agent.md` | v4.8 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.4 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.6 | `sonnet` | Tests et couverture |
-| 🟣 DOCly | `Docly.agent.md` | v4.5 | `sonnet` | Documentation, ADR |
+| 🔵 DEVon | `Devon.agent.md` | v4.5 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.7 | `sonnet` | Tests et couverture |
+| 🟣 DOCly | `Docly.agent.md` | v4.6 | `sonnet` | Documentation, ADR |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).
 Les sous-agents n'ont pas accès à `AskUserQuestion` : ils remontent leurs questions (`❓ Questions pour 👤`)

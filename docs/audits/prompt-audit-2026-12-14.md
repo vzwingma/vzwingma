@@ -62,7 +62,7 @@ QALvin prouve la détection en faussant un mock ou une fixture côté test, sans
 
 ## Diff proposé
 
-**Appliqués : H1 à H5** (H2 étendu à `Docly.agent.md:40`). Restent : M1 à M3 (non appliqués), H6 et H7 (à arbitrer). Les numéros de ligne datent d'avant application.
+**Appliqués : H1 à H5** (H2 étendu à `Docly.agent.md:40`) et **M1 à M3** (non testés sur tâches réelles). Restent : H6 et H7 (à arbitrer). Les numéros de ligne datent d'avant application.
 
 Appliquer chaque fichier du bas vers le haut pour garder les numéros de ligne valides. M3 inclut H3 et H4 pour `Docly.agent.md` : prendre M3, ou seulement H3/H4.
 
