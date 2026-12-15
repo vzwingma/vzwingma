@@ -105,7 +105,6 @@ MAINa reste informatif et non vérifié.
 ├── README.md                     # Profil GitHub
 ├── QUICK_START_CLAUDE.md         # Démarrage rapide Claude Code (source)
 ├── QUICK_START_COPILOT.md        # Démarrage rapide Copilot (généré)
-├── SETUP_CHECKLIST.md            # Checklist d'initialisation
 ├── docs/
 │   ├── ARCHITECTURE.md           # Ce fichier
 │   ├── ARCHITECTURE.template.md  # Template à copier dans les projets
@@ -271,5 +270,5 @@ bloquent si ce contrôle échoue, refusent l'écrasement et publient via `.parti
 - **Guide Plans d'Action** : [`.claude/PLANS.md`](../.claude/PLANS.md)
 - **Scripts** : [`scripts/README.md`](../scripts/README.md)
 - **Diagrammes** : [`docs/diagrams/`](diagrams/) (séquence, activité, flux Mermaid)
-- **Checklist** : [`SETUP_CHECKLIST.md`](../SETUP_CHECKLIST.md)
+- **Guides de démarrage** : [`QUICK_START_CLAUDE.md`](../QUICK_START_CLAUDE.md) · [`QUICK_START_COPILOT.md`](../QUICK_START_COPILOT.md)
 - **ADRs** : [`docs/adr/`](./adr/)

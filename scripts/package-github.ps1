@@ -9,7 +9,7 @@
       - .github/agents/, .github/skills/, .github/instructions/ (role instruction templates)
       - .github/copilot-instructions.template.md, CHANGELOG.md, PLANS.md, README.md
       - docs/ARCHITECTURE.template.md, docs/adr/ADR-TEMPLATE.md, docs/diagrams/
-      - QUICK_START_COPILOT.md, SETUP_CHECKLIST.md
+      - QUICK_START_COPILOT.md
       - .agents/ (if present locally: optional third-party skills, e.g. caveman)
 
     Excluded (specific to this repository):
@@ -58,7 +58,6 @@ $items = @(
     @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
     @{ Path = 'docs/diagrams'; Optional = $true }
     @{ Path = 'QUICK_START_COPILOT.md' }
-    @{ Path = 'SETUP_CHECKLIST.md' }
 )
 
 New-HarnessPackage -RepoRoot $repoRoot -Items $items -ZipPath (Join-Path $OutputDir "$FileName.zip")

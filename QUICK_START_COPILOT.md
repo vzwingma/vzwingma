@@ -69,7 +69,6 @@ Modèles prêts à l'emploi pour différents rôles :
 
 ### 📖 Documentation
 - **`.github/README.md`** — Guide complet du dépôt
-- **`SETUP_CHECKLIST.md`** — Checklist pour initialiser un projet
 
 ---
 
@@ -197,7 +196,6 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 1. **Lire** [`.github/README.md`](.github/README.md) — Guide complet
 2. **Consulter** [`.github/PLANS.md`](.github/PLANS.md) — Guide des Plans d'Action
-3. **Suivre** [`SETUP_CHECKLIST.md`](SETUP_CHECKLIST.md) — Étape par étape
 
 ---
 

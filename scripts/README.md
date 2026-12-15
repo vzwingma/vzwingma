@@ -91,7 +91,7 @@ est écrite dans un fichier `.partial`, puis renommée après succès.
 
 Inclus : `.claude/agents/`, `skills/` (sans variantes `SKILL.copilot.md`), `hooks/`, `settings.template.json`,
 `CLAUDE.template.md`, `CHANGELOG.md`, `PLANS.md`, `README.md` · `docs/ARCHITECTURE.template.md`,
-`docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_CLAUDE.md`, `SETUP_CHECKLIST.md`.
+`docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_CLAUDE.md`.
 Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `settings.json`, `plans/`, `docs/ARCHITECTURE.md`, ADR du dépôt.
 
 ### `package-github.ps1` → `dist/copilot-templates-<yyyyMMdd>.zip` (lancer le sync avant)
@@ -101,7 +101,7 @@ Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `settings.json`, `plans/`,
 ```
 
 Inclus : `.github/agents/`, `skills/`, `instructions/`, `copilot-instructions.template.md`, `CHANGELOG.md`,
-`PLANS.md`, `README.md` · mêmes templates `docs/` · `QUICK_START_COPILOT.md`, `SETUP_CHECKLIST.md` ·
+`PLANS.md`, `README.md` · mêmes templates `docs/` · `QUICK_START_COPILOT.md` ·
 `.agents/` si présent localement (skills tiers optionnels).
 
 Dépendance optionnelle : plugin / skills `caveman` (mode de communication) — règles reprises dans les templates.

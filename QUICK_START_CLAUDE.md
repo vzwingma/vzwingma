@@ -87,7 +87,6 @@ Modèles prêts à l'emploi pour différents rôles :
 
 ### 📖 Documentation
 - **`.claude/README.md`** — Guide complet du dépôt
-- **`SETUP_CHECKLIST.md`** — Checklist pour initialiser un projet
 
 ---
 
@@ -233,7 +232,6 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 1. **Lire** [`.claude/README.md`](.claude/README.md) — Guide complet
 2. **Consulter** [`.claude/PLANS.md`](.claude/PLANS.md) — Guide des Plans d'Action
-3. **Suivre** [`SETUP_CHECKLIST.md`](SETUP_CHECKLIST.md) — Étape par étape
 
 ---
 

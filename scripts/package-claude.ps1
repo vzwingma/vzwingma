@@ -8,7 +8,7 @@
       - .claude/settings.template.json   (permissions + guard hook, merged by /init-harness)
       - .claude/CLAUDE.template.md, CHANGELOG.md, PLANS.md, README.md
       - docs/ARCHITECTURE.template.md, docs/adr/ADR-TEMPLATE.md, docs/diagrams/
-      - QUICK_START_CLAUDE.md, SETUP_CHECKLIST.md
+      - QUICK_START_CLAUDE.md
 
     Excluded (specific to this repository):
       - .claude/CLAUDE.md, .claude/settings.json, docs/plans/
@@ -57,7 +57,6 @@ $items = @(
     @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
     @{ Path = 'docs/diagrams'; Optional = $true }
     @{ Path = 'QUICK_START_CLAUDE.md' }
-    @{ Path = 'SETUP_CHECKLIST.md' }
 )
 
 New-HarnessPackage -RepoRoot $repoRoot -Items $items -Exclude @('SKILL.copilot.md') `
