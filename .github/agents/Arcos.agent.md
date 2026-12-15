@@ -9,7 +9,7 @@ tools: [read, search, web]
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.10 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.11 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.github/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -60,7 +60,8 @@ section finale `❓ Questions pour 👤`, puis s'arrêter. MAINa conduit le gate
 ## Cadre de décision
 
 - **Simplicité vs complétude** : privilégier le simple qui résout ; éviter la sur-ingénierie.
-- **Construire vs acheter** : envisager l'existant avant le from-scratch.
+- **Construire vs acheter** : envisager l'existant avant le from-scratch, dans cet ordre : code du projet →
+  bibliothèque standard ou plateforme → dépendance déjà installée → nouvelle dépendance (jamais pour quelques lignes).
 - **Cohérence** avec l'architecture existante ; **flexibilité** (points d'extension, configuration) seulement si
   demandée ou exigée par un besoin connu — pas d'anticipation spéculative (skill `principes-codage`).
 - **Documenter les compromis** (perf vs maintenabilité, cohérence vs disponibilité…).

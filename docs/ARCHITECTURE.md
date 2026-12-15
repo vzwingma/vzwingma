@@ -133,8 +133,8 @@ MAINa reste informatif et non vérifié.
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
 | ⚫ MAINa | `Maina.agent.md` | v1.7 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
-| 🟠 ARCos | `Arcos.agent.md` | v4.10 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.7 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟠 ARCos | `Arcos.agent.md` | v4.11 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
+| 🔵 DEVon | `Devon.agent.md` | v4.8 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
 | 🟢 QALvin | `Qalvin.agent.md` | v4.9 | `sonnet` | Tests et couverture |
 | 🟣 DOCly | `Docly.agent.md` | v4.7 | `sonnet` | Documentation, ADR |
 
