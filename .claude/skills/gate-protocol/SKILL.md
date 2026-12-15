@@ -42,7 +42,7 @@ user-invocable: false
 | **#0** — choix solution | Analyse 🟠 ARCos | ≥ 2 options comparées (avantages / inconvénients / risques / effort), recommandation motivée |
 | **#1** — validation plan | Plan d'Action + ADR (si décision majeure) | Chemins créés : plan, `<NO>_reports/`, index mis à jour ; ADR en statut `Proposée` |
 | **#2** — validation code | Code 🔵 DEVon | Handoff : fichiers modifiés, build + lint + tests existants **verts** (commandes + résultats) ; `git diff --stat` de la phase ; **revue automatique** (ci-dessous) |
-| **#3** — validation tests | Tests 🟢 QALvin | Tests créés/modifiés, résultats, couverture vs seuil (`conventions-qa`), preuve de détection de régression |
+| **#3** — validation tests | Tests 🟢 QALvin | Tests créés/modifiés, résultats, couverture vs seuil (`conventions-qa`<!-- copilot-only , défaut ≥ 80 % -->), preuve de détection de régression |
 | **#4** — clôture | Docs 🟣 DOCly | Fichiers de doc modifiés, liens vérifiés, ADR `Acceptée`, statut du plan et index à jour |
 
 ---

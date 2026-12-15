@@ -1,6 +1,5 @@
 ---
 description: "Conventions de développement du projet [NOM_DU_PROJET] pour 🔵 DEVon : stack et versions, structure, conventions de code, accès réseau, modèles, commandes de vérification. Prioritaire sur le générique."
-applyTo: "**"
 ---
 
 # Conventions projet — [NOM_DU_PROJET] (développement)

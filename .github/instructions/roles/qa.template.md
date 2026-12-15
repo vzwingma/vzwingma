@@ -1,6 +1,5 @@
 ---
 description: "Conventions de test du projet [NOM_DU_PROJET] pour 🟢 QALvin : framework, commandes, emplacement des tests, mocks, seuil de couverture, cas à couvrir. Prioritaire sur le générique."
-applyTo: "**"
 ---
 
 # Conventions projet — [NOM_DU_PROJET] (tests)

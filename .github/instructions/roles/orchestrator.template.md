@@ -1,6 +1,5 @@
 ---
 description: "Conventions projet [NOM_DU_PROJET] pour ⚫ MAINa : orchestration, gates humains, contenu des délégations. Prioritaire sur le générique."
-applyTo: "**"
 ---
 
 # Conventions projet — [NOM_DU_PROJET] (orchestration)

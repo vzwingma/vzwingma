@@ -12,7 +12,9 @@
                  CLAUDE.md <= 200 lines
     - Config   : settings JSON valid, hook scripts exist, .gitattributes keeps *.sh in LF
     - Plans    : every NNN_*.plan.md listed in docs/plans/README.md
-    - Copilot  : sync-claude-to-github.ps1 -Check (unless -SkipSync)
+    - Copilot  : projection contract (tools, model, no 'agents', MAINa disable-model-invocation, 'skills' ==
+                 Claude skills, role templates without applyTo, guard hook present) +
+                 sync-claude-to-github.ps1 -Check (unless -SkipSync)
     Prints an inventory (agents, skills) at the end.
 
 .PARAMETER SkipSync
@@ -219,13 +221,42 @@ if (Test-Path $githubAgents) {
         if ($name -eq 'ARCos') {
             foreach ($t in @('edit', 'execute', 'agent')) { if ($t -in $tools) { Add-Err "$rel : ARCos (lecture seule) ne doit pas avoir l'outil '$t'" } }
         }
-        if ($fm.Contains('agents') -and $name -ne 'MAINa') { Add-Err "$rel : champ 'agents' réservé à MAINa (non vérifié pour la CLI)" }
+        if ($fm.Contains('agents')) { Add-Err "$rel : champ 'agents' inexistant côté Copilot CLI (ignoré avec avertissement)" }
+        if ($name -eq 'MAINa' -and (Get-ScalarValue $fm['disable-model-invocation']) -ne 'true') {
+            Add-Err "$rel : MAINa doit porter 'disable-model-invocation: true' (agent principal uniquement, jamais délégué)"
+        }
         if ($fm.Contains('model')) {
             $m = Get-ScalarValue $fm['model']
             if ($m -cnotmatch '^[a-z][a-z0-9]*(-[a-z0-9.]+)+$' -or $m -cnotmatch '\d') { Add-Err "$rel : 'model' '$m' n'est pas un identifiant de catalogue CLI (ex. claude-sonnet-5.5)" }
         }
-        if ($parts.Body -notmatch 'Chargement des skills') { Add-Err "$rel : consigne explicite de chargement des skills absente" }
-        if ($parts.Body -match '(?i)pr[ée]charg[ée]e?s?\b|preload') { Add-Err "$rel : terme « préchargé » interdit dans le rendu Copilot (chargement non déterministe)" }
+        # Copilot 'skills:' = Claude 'skills:' without conventions-<role> and plugin-qualified duplicates.
+        $claudeAgent = Join-Path (Join-Path $claude 'agents') $file.Name
+        if (Test-Path $claudeAgent) {
+            $srcParts = Split-Frontmatter (Read-Text $claudeAgent)
+            $expectedSkills = @(Get-ListValue (Get-FrontmatterEntries $srcParts.Frontmatter)['skills'] |
+                                Where-Object { $_ -notlike 'conventions-*' -and $_ -notlike 'vzw-agents:*' })
+            $actualSkills = @(if ($fm.Contains('skills')) { Get-ListValue $fm['skills'] })
+            if (($expectedSkills -join ',') -cne ($actualSkills -join ',')) {
+                Add-Err "$rel : 'skills' [$($actualSkills -join ', ')] ≠ skills Claude [$($expectedSkills -join ', ')]"
+            }
+        }
+        if ($parts.Body -notmatch 'Skills pr[ée]charg[ée]es') { Add-Err "$rel : notice des skills préchargées absente" }
+    }
+    # Role conventions: read only by the agent of the role, never loaded in every session.
+    foreach ($conv in @(Get-ChildItem (Join-Path $claude 'skills') -Directory -Filter 'conventions-*')) {
+        $role = $conv.Name.Substring('conventions-'.Length)
+        $rolePath = Join-Path $repoRoot ".github\instructions\roles\$role.template.md"
+        if (-not (Test-Path $rolePath)) { Add-Err ".github/instructions/roles/$role.template.md : conventions du rôle non projetées" }
+        elseif ((Read-Text $rolePath) -match '(?m)^applyTo:') { Add-Err ".github/instructions/roles/$role.template.md : 'applyTo' interdit (chargé dans toutes les sessions)" }
+    }
+    # Copilot guard hook (scripts/copilot-assets/hooks/ -> .github/hooks/).
+    $guardJson = Join-Path $repoRoot '.github\hooks\guard.json'
+    if (-not (Test-Path $guardJson)) { Add-Err ".github/hooks/guard.json : garde-fou Copilot absent" }
+    else {
+        try { [void](Read-Text $guardJson | ConvertFrom-Json) } catch { Add-Err ".github/hooks/guard.json : JSON invalide" }
+        $patternsPath = Join-Path $repoRoot '.github\hooks\guard-patterns.txt'
+        $patterns = @(if (Test-Path $patternsPath) { (Read-Text $patternsPath) -split "\r?\n" | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') } })
+        if ($patterns.Count -eq 0) { Add-Warn ".github/hooks/guard-patterns.txt : aucun motif — le garde-fou Copilot ne refuse rien" }
     }
     $claudeSkillDirs = @(Get-ChildItem (Join-Path $claude 'skills') -Directory | Select-Object -ExpandProperty Name)
     $githubSkills    = Join-Path $repoRoot '.github\skills'

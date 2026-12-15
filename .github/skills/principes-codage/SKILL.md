@@ -9,7 +9,7 @@ description: "Quatre principes de comportement contre les erreurs courantes des 
 > elles-mêmes tirées des observations d'Andrej Karpathy sur les erreurs fréquentes des LLM en code.
 
 **Compromis :** ces principes privilégient la prudence à la vitesse. Tâche triviale → jugement.
-Conventions projet (`conventions-<rôle>`) et règles du workflow (gates, frontières de rôle) priment.
+Conventions projet (`.github/instructions/roles/<rôle>.md`) et règles du workflow (gates, frontières de rôle) priment.
 
 ## 1. Réfléchir avant de coder
 

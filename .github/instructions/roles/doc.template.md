@@ -1,6 +1,5 @@
 ---
 description: "Conventions documentaires du projet [NOM_DU_PROJET] pour 🟣 DOCly : fichiers sous sa responsabilité, langue, ADR, changelog, diagrammes. Prioritaire sur le générique."
-applyTo: "**"
 ---
 
 # Conventions projet — [NOM_DU_PROJET] (documentation)

@@ -17,7 +17,7 @@ skills:
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.11 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.12 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -27,7 +27,9 @@ skills:
    placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
 <!-- /claude-only -->
 <!-- copilot-only
-1. **`.claude/instructions/architect.instructions.md`** (si présent) — conventions, protocoles, contraintes, **prioritaires** sur le générique.
+1. **`.claude/instructions/roles/architect.md`** (si présent) — conventions, protocoles, contraintes, **prioritaires**
+   sur le générique. Absent → conventions génériques de `.claude/instructions/roles/architect.template.md`
+   (placeholders `[...]` ignorés).
 -->
 2. **`docs/ARCHITECTURE.md`** (si présent) — stack, couches, patterns, composants. Toute décision doit
    être **cohérente** avec l'existant ; contradiction avec la demande → la signaler dans `❓ Questions pour 👤`.

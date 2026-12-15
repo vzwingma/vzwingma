@@ -29,11 +29,12 @@ et des conventions par rôle pour refléter l'état réel du projet.
 - Conventions par rôle : `.claude/skills/conventions-{orchestrator,architect,dev,qa,doc}/SKILL.md`.
 <!-- /claude-only -->
 <!-- copilot-only
-- Instructions par rôle : `.github/instructions/{orchestrator,architect,dev,qa,doc}.instructions.md` (créer depuis `*.instructions.template.md` si absent).
+- Conventions par rôle : `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.md` (créer depuis
+  `roles/<rôle>.template.md` si absent). Ancien format `.github/instructions/<rôle>.instructions.md` (chargé dans
+  toutes les sessions) → proposer la migration vers `roles/<rôle>.md`.
 
-La cible documentée est GitHub Copilot CLI uniquement ; VS Code et cloud agent sont hors périmètre. La CLI
-charge les skills selon pertinence ; ne pas décrire une sélection déterministe par rôle. Chaque profil Copilot
-doit porter une consigne explicite de chargement.
+La cible documentée est GitHub Copilot CLI uniquement ; VS Code et cloud agent sont hors périmètre. Chaque agent
+précharge ses skills via le champ `skills:` de son frontmatter (`.github/agents/`) ; ne pas dupliquer ces listes ici.
 -->
 
 ## 3. Extraire les conventions réelles du code
@@ -63,8 +64,3 @@ réellement utilisés (nommage, injection, gestion d'erreurs, structure, mocks, 
    à supprimer (demander confirmation), validées ; placeholders non remplis et valeurs obsolètes séparés.
 2. **Attendre la validation 👤** avant toute modification.
 3. Appliquer les changements validés, puis résumer les modifications en liste à puces.
-
-<!-- copilot-only
-Après validation, modifier la source `.claude/`, générer la projection avec
-`scripts/sync-claude-to-github.ps1`, puis exécuter `-Check` et `scripts/check-harness.ps1`.
--->

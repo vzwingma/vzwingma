@@ -180,11 +180,17 @@ Assert-Equal 'opus maps to catalog id' 'claude-opus-5.5' $opusFm['model']
 Assert-Equal 'sonnet maps to catalog id' 'claude-sonnet-5.5' $sonnetFm['model']
 Assert-True 'alias without map omits model' (-not $unknownFm.Contains('model'))
 
-Write-Host '== Skill loading notice and edge cases'
-$notice = New-SkillLoadingNotice -Skills @('plan-phase-execution', 'conventions-qa')
-Assert-Match 'explicit loading instruction is present' 'Chargement des skills.*plan-phase-execution' $notice
-Assert-Match 'conventions point to instructions' '\.github/instructions/qa\.instructions\.template\.md' $notice
-Assert-NotMatch 'conventions are not requested as a skill' 'skills suivantes[^.]*conventions-qa' $notice
+Write-Host '== Skill preload notice and edge cases'
+Assert-Equal 'conventions and plugin duplicates not projected as skills' 'plan-phase-execution' ((Get-CopilotAgentSkills "${nl}  - conventions-qa${nl}  - plan-phase-execution${nl}  - vzw-agents:plan-phase-execution") -join ',')
+$notice = New-SkillPreloadNotice -Skills @('plan-phase-execution') -WithConventions
+Assert-Match 'preload notice lists skills' 'Skills pr.charg.es.*plan-phase-execution' ($notice -replace "`n", ' ')
+Assert-Match 'conventions point to project section' 'Sp.cificit.s projet' $notice
+Assert-NotMatch 'conventions are not listed as a skill' 'conventions-qa' $notice
+$mainaSource = "---${nl}name: MAINa${nl}description: `"Orchestre`"${nl}model: opus${nl}tools: Agent, Read${nl}skills:${nl}  - conventions-orchestrator${nl}  - plan-creation${nl}---${nl}${nl}Body${nl}"
+$mainaFm = Get-FrontmatterEntries (Split-Frontmatter (New-CopilotAgentContent -SourceContent $mainaSource -Mapping $mapping)).Frontmatter
+Assert-Equal 'MAINa main agent only' 'true' $mainaFm['disable-model-invocation']
+Assert-True 'MAINa has no agents field' (-not $mainaFm.Contains('agents'))
+Assert-Equal 'MAINa skills field' '[plan-creation]' $mainaFm['skills']
 
 $prechargedWord = 'pr' + [char]0x00e9 + 'charg' + [char]0x00e9
 $prechargedText = "Skill $prechargedWord et $($prechargedWord)e"
@@ -374,11 +380,16 @@ Write-CheckEvidence -Label 'models' -Result $modelCheck -Pattern "sonnet.*identi
 Assert-Match 'check rejects raw model alias' "'model' 'sonnet'.*identifiant" $modelCheck.Output
 Assert-Match 'check rejects wrong model case' "'model' 'Claude-sonnet-5\.5'.*identifiant" $modelCheck.Output
 
-$preloadedSentence = "`nThis skill is $prechargedWord.`n"
-Write-TestFile -Path $qalvinPath -Content ((Get-TestFileText $qalvinPath) + $preloadedSentence)
-$preloadedCheck = Invoke-TestPowerShell -ScriptPath $checkScript -Arguments @('-SkipSync')
-Write-CheckEvidence -Label 'preloaded wording' -Result $preloadedCheck -Pattern 'terme.*interdit'
-Assert-Match 'check rejects precharged wording' 'terme.*interdit' $preloadedCheck.Output
+$mainaPath = Join-Path $checkRoot '.github\agents\Maina.agent.md'
+$mainaMutated = (Get-TestFileText $mainaPath) -replace '(?m)^disable-model-invocation: true$', 'agents: ["ARCos"]'
+Write-TestFile -Path $mainaPath -Content $mainaMutated
+$skillsMutated = (Get-TestFileText $qalvinPath) -replace '(?m)^skills: \[', 'skills: [adr-writing, '
+Write-TestFile -Path $qalvinPath -Content $skillsMutated
+$mainaCheck = Invoke-TestPowerShell -ScriptPath $checkScript -Arguments @('-SkipSync')
+Write-CheckEvidence -Label 'MAINa fields and skills' -Result $mainaCheck -Pattern "agents|disable-model|'skills'"
+Assert-Match 'check rejects agents field' "champ 'agents' inexistant" $mainaCheck.Output
+Assert-Match 'check requires MAINa main-agent-only flag' 'disable-model-invocation: true' $mainaCheck.Output
+Assert-Match 'check detects skills drift' "'skills'.*skills Claude" $mainaCheck.Output
 
 $orphanSkill = Join-Path $checkRoot '.github\skills\orphan-test\SKILL.md'
 Write-TestFile -Path $orphanSkill -Content "---${nl}name: orphan-test${nl}description: `"orphan`"${nl}---${nl}Body${nl}"
@@ -402,10 +413,10 @@ Assert-True 'failed harness check creates no zip' (-not (Test-Path -LiteralPath 
 
 $coverageCases = @(
     'Sync: strict ToolMap nominal, duplicate aliases, DroppedTools, unknown tool',
-    'Sync: ARCos least privilege and agents omission',
+    'Sync: ARCos least privilege, MAINa disable-model-invocation and agents omission',
     'Sync: agent without tools warning',
     'Sync: ModelMap opus, sonnet, and unknown alias omission',
-    'Sync: loading notice, conventions routing, and precharged wording',
+    'Sync: preload notice, skills field, conventions routing, and precharged wording',
     'Sync: missing frontmatter, CRLF, and idempotence',
     'Harness paths: absent and empty ignore files',
     'Harness paths: anchored, any-depth, glob, negation, and plain file',
@@ -413,7 +424,7 @@ $coverageCases = @(
     'check-harness: out-of-contract tool and ARCos mutation',
     'check-harness: missing tools',
     'check-harness: raw alias and wrong model case',
-    'check-harness: precharged wording, orphan skill, and stale rendering',
+    'check-harness: agents field, MAINa flag, skills drift, orphan skill, and stale rendering',
     'Package: missing and excluded item errors',
     'Package: stale partial, overwrite refusal, and hash preservation',
     'Package wrappers: GitHub and Claude ZIP allowlists',

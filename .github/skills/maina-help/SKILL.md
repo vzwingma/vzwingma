@@ -14,7 +14,8 @@ Répondre à `/maina-help` avec les sections ci-dessous, sans lancer de travail.
 - Impose une validation humaine 👤 entre chaque phase (gates #0 → #4)
 - Ne code, ne teste et ne documente pas lui-même : il délègue
 
-**Lancer MAINa** : sélectionner l'agent MAINa dans le chat, ou `/maina <besoin>`.
+**Lancer MAINa** (agent principal uniquement, jamais en sous-agent) : `/agent MAINa` dans la session, ou
+`copilot --agent MAINa` au démarrage. `/maina <besoin>` rappelle ces commandes.
 
 ## 2. Les 5 agents
 
@@ -47,7 +48,8 @@ séparées par un gate.
 
 | Commande | Effet |
 |---|---|
-| `/maina <besoin>` | Orchestration complète |
+| `/agent MAINa` · `copilot --agent MAINa` | Orchestration complète (MAINa agent principal) |
+| `/maina <besoin>` | Rappelle comment lancer MAINa avec ce besoin |
 | `/arcos <problème>` | Analyse d'options (lecture seule) |
 | `/devon <tâche>` | Implémentation |
 | `/qalvin <cible>` | Tests |
