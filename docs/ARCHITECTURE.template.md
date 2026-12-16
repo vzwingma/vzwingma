@@ -122,9 +122,8 @@ Rapport de couverture : `[CHEMIN_RAPPORT_COVERAGE]`
 
 ## 📐 Conventions et Patterns
 
-> Résumé des conventions clés — pour le détail, voir `.claude/CLAUDE.md` et les conventions par rôle.
-> Si GitHub Copilot CLI est vérifiée, la projection est générée vers `.github/` ; ne pas déduire de parité
-> pour VS Code ou cloud agent sans preuves propres.
+> Résumé des conventions clés — pour le détail, voir `.github/copilot-instructions.md` et les conventions par rôle
+> (`.github/instructions/roles/<rôle>.md`).
 
 - **Nommage fichiers** : [ex: `*.component.tsx`, `*.service.ts`, `*.test.ts`]
 - **Nommage variables** : [ex: camelCase pour variables, PascalCase pour composants]
@@ -183,7 +182,7 @@ Pipeline CI/CD : [ex: GitHub Actions — voir `.github/workflows/`]
 ## 🔗 Ressources
 
 - **README** : [`README.md`](../README.md)
-- **Instructions des agents** : [`.claude/CLAUDE.md`](../.claude/CLAUDE.md) (Copilot CLI : `.github/copilot-instructions.md`)
+- **Instructions des agents** : [`.github/copilot-instructions.md`](../.github/copilot-instructions.md) · agents [`.github/agents/`](../.github/agents/)
 - **Plans d'Action** : [`docs/plans/`](plans/)
 - **ADRs** : [`docs/adr/`](./adr/)
 - [**[LIEN_EXTERNE_1]**]([URL]) : [Description]
