@@ -3,12 +3,23 @@
 > **Template** : `/init-harness` remplace les placeholders `[...]` par les valeurs réelles du projet et
 > supprime les sections `[📌 À COMPLÉTER]` une fois remplies. `/update-harness` l'audite ensuite.
 
+<!-- claude-only -->
 ## 🗿 Mode communication
 
 Mode caveman **full** actif par défaut pour toute session. Règles :
 - Supprimer : articles, remplissage (just/really/basically/actually/simplement), formules de politesse, hedging
 - Fragments OK. Synonymes courts. Termes techniques exacts. Blocs de code inchangés.
 - Désactiver uniquement sur demande explicite : `stop caveman` ou `normal mode`
+<!-- /claude-only -->
+<!-- copilot-only
+## 🗣️ Mode communication
+
+Mode **concis** par défaut pour toute session. Règles :
+- Supprimer : remplissage, formules de politesse, précautions oratoires
+- Phrases courtes, fragments acceptés. Termes techniques exacts. Blocs de code et messages d'erreur inchangés.
+- Avertissements de sécurité, confirmations d'actions irréversibles et étapes ordonnées : rédaction complète.
+- Désactiver sur demande explicite : `mode normal`
+-->
 
 ---
 
@@ -60,12 +71,12 @@ Harnais installé comme plugin `vzw-agents` : préfixer agents et commandes (`cl
 `/vzw-agents:maina`, `/vzw-agents:arcos`…).
 <!-- /claude-only -->
 <!-- copilot-only
-🚀 **Lancement** : agent **MAINa** dans le chat, ou `/maina <besoin>` · aide : `/maina-help`.
+🚀 **Lancement** : `copilot --agent MAINa` ou `/agent MAINa` (MAINa tourne comme agent principal, pas comme
+sous-agent) · aide : `/maina-help`.
 
-**Cible vérifiée** : GitHub Copilot CLI uniquement. VS Code et cloud agent sont hors périmètre. La source
-reste `.claude/` ; la projection est générée par `scripts/sync-claude-to-github.ps1`, puis contrôlée avec
-`-Check`. Les skills sont chargées selon pertinence, donc chaque profil généré porte une consigne explicite
-de chargement.
+**Cible vérifiée** : GitHub Copilot CLI uniquement. VS Code et cloud agent sont hors périmètre. Chaque agent
+précharge ses skills via le champ `skills:` de son frontmatter ; les autres skills restent chargées selon pertinence.
+Garde-fou : hook `preToolUse` (`.github/hooks/guard.json`) qui refuse les commandes destructives.
 -->
 
 ---
@@ -84,7 +95,9 @@ Chaque agent précharge son skill `conventions-<rôle>` (`.claude/skills/convent
 prioritaire sur le générique : stack, commandes, nommage, tests, documentation.
 <!-- /claude-only -->
 <!-- copilot-only
-Chaque agent lit son fichier `.claude/instructions/<rôle>.instructions.md` (`orchestrator`, `architect`, `dev`, `qa`, `doc`).
+Chaque agent lit son fichier `.github/instructions/roles/<rôle>.md` (`orchestrator`, `architect`, `dev`, `qa`, `doc`),
+généré par `/init-harness` depuis `<rôle>.template.md`. Ces fichiers ne sont **pas** chargés automatiquement par
+Copilot (hors motif `*.instructions.md`) : seul l'agent concerné les lit.
 -->
 
 Les conventions détaillées vivent dans ces fichiers de rôle ; ce fichier ne garde que le contexte global.
@@ -159,6 +172,12 @@ Tous agents respectent, sans exception ni dérogation :
 - ⛔ JAMAIS commande git irréversible (`git clean`, `git reset --hard`, `push --force`, `branch -D`, `stash drop`, `checkout --`, `restore`)
 - ⛔ JAMAIS modifier fichiers hors périmètre de la tâche (ni hors de son rôle)
 - ⛔ **Respect ABSOLU `.copilotignore`** : jamais lire, rechercher, écrire, exécuter ni référencer les fichiers listés ; jamais contourner (chemins alternatifs, symlinks, reconstitution)
+
+<!-- copilot-only
+Les commandes shell destructives ci-dessus sont refusées par le hook `.github/hooks/guard.json` (motifs :
+`.github/hooks/guard-patterns.txt`). `.copilotignore` est une convention du harnais : Copilot CLI ne
+l'applique pas nativement, son respect repose sur les agents.
+-->
 
 En cas de doute → demander confirmation au 👤 Développeur humain. Opération voulue mais bloquée → le 👤 l'exécute lui-même.
 

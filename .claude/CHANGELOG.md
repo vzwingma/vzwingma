@@ -5,6 +5,47 @@
 
 ---
 
+<!-- claude-only -->
+## Synchronisation GitHub Copilot — 2026-12-15
+
+- Aucun changement de comportement côté Claude. Blocs `copilot-only` des agents, skills et docs alignés sur la cible
+  GitHub Copilot CLI validée (branche `fix/revalidate_gh_copilot`) ; variantes `SKILL.copilot.md` pour `init-harness`
+  et `maina` ; versions des agents incrémentées (source partagée).
+- Générateur `scripts/sync-claude-to-github.ps1` : champ Copilot `skills:`, MAINa `disable-model-invocation: true`
+  (plus de champ `agents:`), conventions en `.github/instructions/roles/<rôle>.template.md` sans `applyTo`, hook
+  garde-fou Copilot copié depuis `scripts/copilot-assets/hooks/`, marqueur `copilot-literal` (texte non substitué).
+
+---
+
+<!-- /claude-only -->
+<!-- copilot-literal
+## Migration GitHub Copilot CLI — 2026-12-15
+
+Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copilot CLI `1.0.128-0`, puis correction.
+
+- **Agents** : champ `agents:` de MAINa retiré (ignoré avec avertissement par la CLI) ; MAINa en
+  `disable-model-invocation: true` (agent principal uniquement : `copilot --agent MAINa` / `/agent MAINa`) ;
+  préchargement des skills par le champ `skills:` (vérifié : précharge, ne restreint pas) ; liens
+  `.github/README.md` (inexistant) → `.github/agents/README.md`.
+- **Conventions par rôle** : `.github/instructions/<rôle>.instructions.template.md` →
+  `.github/instructions/roles/<rôle>.template.md`, sans `applyTo` ; fichiers générés `roles/<rôle>.md`, lus
+  uniquement par l'agent concerné (le motif `*.instructions.md` les aurait chargés dans toutes les sessions).
+  Références aux skills `conventions-*` (supprimées) corrigées.
+- **Skills** : `/init-harness` réparé (modèles requis inexistants, source plugin `${CLAUDE_PLUGIN_ROOT}`,
+  contradiction « ancien format », étape manquante) ; `/update-harness` aligné ; `/maina` n'invoque plus MAINa en
+  sous-agent et rappelle comment le lancer (`/agent MAINa`, `copilot --agent MAINa -i "…"`).
+- **Garde-fou** : hook `preToolUse` `.github/hooks/guard.json` (`guard.ps1` / `guard.sh`, motifs partagés
+  `guard-patterns.txt`) qui refuse les commandes shell destructives des règles absolues ; `.gitattributes`
+  (`*.sh` en LF).
+- **Retraits** : skills Claude non portables (`cavecrew`, suite `caveman*`) ; références aux scripts
+  `sync-claude-to-github.ps1`, `check-harness.ps1`, `copilot-mapping.psd1` et au plugin `vzw-agents`.
+- **Docs** : `README.md` réaligné sur `QUICK_START_COPILOT.md` (plus de prompt files VS Code, `SETUP_CHECKLIST.md`,
+  `.github/plans/`) ; section « Mode communication » du template neutre (mode concis) ; `.claude/CLAUDE.md` et
+  `claude --agent` remplacés ; exemples de plans inexistants retirés de `PLANS.md`.
+
+---
+-->
+
 ## Mode « dev senior paresseux » (Ponytail) — 2026-12-15
 
 - DEVon adopte le plus petit changement complet : périmètre et impacts listés avant d'écrire, échelle de
@@ -62,6 +103,7 @@
 - **v1.4 → v1.5** (AP 005 P2-P8) : Frontmatter natif (`model: opus`, `tools` explicites dont `AskUserQuestion`/`Agent`/`SendMessage`, `skills: [plan-creation]`, `color`) ; retrait `applyTo`/`agents`. Conçu pour tourner en **agent principal** de session : un sous-agent n'a pas `AskUserQuestion` → gates impossibles. Gates numérotés #0→#4 et consignés dans le « Journal des gates » ; questions des sous-agents relayées via section `❓ Questions pour 👤` ; plus de parallélisation entre phases séparées par un gate. Version sortie de la description. P3 : préchargement skill `conventions-orchestrator` (remplace la lecture de `.claude/instructions/orchestrator.instructions.md`). P5 : skill `gate-protocol` préchargé (preuves par gate, revue `/code-review` + `/security-review` avant Gate #2, GO/AJUSTER/STOP, journal) ; délégations exigeant le bloc `handoff` ; ADR `Proposée` avant Gate #1, `Acceptée` au GO. P8 : Plans d'Action dans `docs/plans/` (ADR 004).
 - **v1.5 → v1.6** (plugin `vzw-agents`, 2026-12-14) : Lancement et délégation documentés en plugin (`claude --agent vzw-agents:MAINa`, `subagent_type` `vzw-agents:<Agent>`) ; skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:`.
 - **v1.6 → v1.7** (principes de codage, 2026-12-14) : Intake : critères d'acceptation vérifiables, hypothèses et interprétations explicitées (skill `principes-codage`).
+- **v1.7 → v1.8** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `agents:` retiré, `disable-model-invocation: true` (agent principal uniquement), `skills: [plan-creation, gate-protocol]`, conventions `.github/instructions/roles/orchestrator.md`, délégation par l'outil `agent`. -->
 
 ---
 
@@ -91,6 +133,7 @@
 - **v4.8 → v4.9** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
 - **v4.9 → v4.10** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé ; interprétations et hypothèses explicitées ; option la plus simple toujours comparée ; flexibilité seulement si demandée.
 - **v4.10 → v4.11** (2026-12-15) : Construire vs acheter : ordre de réutilisation explicite (projet → standard → dépendance installée → nouvelle dépendance).
+- **v4.11 → v4.12** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [adr-writing, plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/architect.md`. -->
 
 ---
 
@@ -114,6 +157,7 @@
 - **v4.5 → v4.6** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
 - **v4.6 → v4.7** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé : minimum de code, diff chirurgical rattaché aux tâches, plan `étape → vérif`.
 - **v4.7 → v4.8** (2026-12-15) : Mode « dev senior paresseux » (inspiré de Ponytail) : périmètre + impacts avant d'écrire, plus petit changement complet par ordre de réutilisation, correctif à la cause racine après recherche des appelants, raccourcis commentés, garde-fous jamais sacrifiés ; livrable terminé par ce qui est écarté ou non vérifié et les risques.
+- **v4.8 → v4.9** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/dev.md`. -->
 
 ---
 
@@ -139,6 +183,7 @@
 - **v4.6 → v4.7** (audit des prompts du 2026-12-14) : tutoriel de test générique (orienté front) condensé en exigences de test ; preuves avant handoff inchangées.
 - **v4.7 → v4.8** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
 - **v4.8 → v4.9** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé : un test par critère d'acceptation, test qui reproduit le bug, pas de tests spéculatifs.
+- **v4.9 → v4.10** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, principes-codage]` ; seuil de couverture lu dans `.github/instructions/roles/qa.md` (ex-skill `conventions-qa`). -->
 
 ---
 
@@ -161,4 +206,5 @@
 - **v4.4 → v4.5** (audit des prompts 2026-12-14) : exemples de code vérifiés contre le code (DOCly n'exécute rien) ; ambiguïtés remontées via `❓ Questions pour 👤` ; contenu ADR reçu de MAINa (skill `adr-writing` aligné).
 - **v4.5 → v4.6** (audit des prompts du 2026-12-14) : méthodologie, double checklist et cas génériques condensés en priorité, exigences et sortie.
 - **v4.6 → v4.7** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
+- **v4.7 → v4.8** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, adr-writing]` ; conventions `.github/instructions/roles/doc.md`. -->
 

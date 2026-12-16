@@ -22,10 +22,18 @@ Si vous avez un **nouveau projet** et voulez initialiser Claude rapidement :
 
 ```bash
 # Depuis ce dépôt vers votre projet
+<!-- claude-only -->
 cp -r .claude/agents <votre_projet>/.claude/
 cp -r .claude/skills <votre_projet>/.claude/
 cp .claude/PLANS.md .claude/CLAUDE.template.md <votre_projet>/.claude/
 mkdir -p <votre_projet>/docs/adr
+<!-- /claude-only -->
+<!-- copilot-only
+cp -r .github/agents .github/skills .github/hooks <votre_projet>/.github/
+mkdir -p <votre_projet>/.github/instructions/roles <votre_projet>/docs/adr
+cp .github/instructions/roles/*.template.md <votre_projet>/.github/instructions/roles/
+cp .github/PLANS.md .github/copilot-instructions.template.md <votre_projet>/.github/
+-->
 cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
 cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
 ```
@@ -36,12 +44,10 @@ Garde-fous (permissions + hook de blocage) :
 cp -r .claude/hooks .claude/settings.template.json <votre_projet>/.claude/
 ```
 <!-- /claude-only -->
-<!-- copilot-only
-GitHub Copilot CLI : ne copier aucune projection à la main. Depuis la source `.claude/`, générer
-`.github/` avec `scripts/sync-claude-to-github.ps1`, puis vérifier avec `-Check`.
 
-La cible vérifiée est la CLI Copilot (`1.0.99-0`, puis `1.0.99-1`). VS Code et cloud agent sont hors
-périmètre.
+<!-- copilot-only
+La cible vérifiée est la CLI Copilot (`1.0.128-0`). VS Code et cloud agent sont hors périmètre.
+Le garde-fou `.github/hooks/` ne s'active qu'une fois le dossier du projet approuvé (« trusted ») par Copilot.
 -->
 
 ### 2️⃣ Initialiser les Instructions
@@ -81,12 +87,23 @@ Modèles prêts à l'emploi pour différents rôles :
 
 ### 📋 Templates
 - **`CLAUDE.template.md`** — Template générique à customiser
+<!-- claude-only -->
 - **`skills/conventions-<rôle>/`** — conventions projet par agent (templates remplis par `/init-harness`)
+<!-- /claude-only -->
+<!-- copilot-only
+- **`instructions/roles/<rôle>.template.md`** — conventions projet par agent (remplies par `/init-harness` en `<rôle>.md`)
+- **`hooks/`** — garde-fou `preToolUse` contre les commandes shell destructives
+-->
 - **`PLANS.md`** — Guide pour orchestrer le travail multi-phases
 - **`/init-harness`, `/update-harness`** — initialisation et mise à jour automatiques
 
 ### 📖 Documentation
+<!-- claude-only -->
 - **`.claude/README.md`** — Guide complet du dépôt
+<!-- /claude-only -->
+<!-- copilot-only
+- **`.github/agents/README.md`** — Guide complet des agents
+-->
 
 ---
 
@@ -137,11 +154,12 @@ Dans une session déjà ouverte : `/maina <besoin>`. Aide intégrée : `/maina-h
 <!-- copilot-only
 ### 1️⃣ Activer MAINa
 
-Lancer **MAINa** dans GitHub Copilot CLI (`copilot --agent MAINa`) ou `/agent MAINa`. Aide intégrée :
+Lancer **MAINa** comme agent principal de session : `copilot --agent MAINa`, ou `/agent MAINa` dans une session
+ouverte (MAINa n'est jamais délégué en sous-agent : ses gates exigent un échange direct avec vous). Aide intégrée :
 `/maina-help`.
 
-Chaque profil généré demande explicitement le chargement de ses skills. La CLI les sélectionne selon
-pertinence ; `.github/skills/` l'emporte sur `.claude/skills/` à nom identique.
+Chaque agent précharge ses skills via le champ `skills:` de son frontmatter ; les autres skills restent
+chargées selon pertinence par la CLI.
 -->
 
 ### 2️⃣ Expliquer la demande
@@ -183,9 +201,9 @@ demande une décision `GO` / `AJUSTER` / `STOP`, consignée dans le journal des 
 `AJUSTER` relance le même agent avec vos retours ; rien n'avance sans `GO`.
 
 <!-- copilot-only
-Les scénarios AP 006 ont observé l'arrêt de MAINa au Gate #0 en mode `-p`, mais cet arrêt n'est pas une
-garantie native générale. Gardes, exclusion des chemins, frontières DEVon/QALvin/DOCly et arrêt aux autres
-gates restent des comportements observés ou portés par la prose.
+L'arrêt de MAINa à chaque gate repose sur ses instructions, pas sur une garantie native de la CLI. Le garde-fou
+`.github/hooks/` refuse les commandes shell destructives ; l'exclusion des chemins (`.copilotignore`) et les
+frontières DEVon/QALvin/DOCly restent portées par la prose des agents.
 -->
 
 ---
@@ -197,12 +215,24 @@ A:
 ```bash
 git clone <ce_repo> copilot-templates
 cp -r copilot-templates/.claude/* mon-projet/.claude/
+<!-- copilot-only
+mkdir -p mon-projet/docs/adr
+cp copilot-templates/docs/ARCHITECTURE.template.md mon-projet/docs/
+cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
+-->
 ```
 
 ### Q: Est-ce que je dois tout copier ?
 A: Non ! Minimum requis :
 - `.claude/agents/` (5 fichiers)
+<!-- claude-only -->
 - `.claude/skills/` (un dossier par skill avec `SKILL.md`, conventions par rôle incluses)
+<!-- /claude-only -->
+<!-- copilot-only
+- `.github/skills/` (un dossier par skill avec `SKILL.md`)
+- `.github/hooks/` (garde-fou)
+- `.github/instructions/roles/*.template.md` (5 conventions par rôle)
+-->
 - `.claude/CLAUDE.template.md` (`/init-harness` génère `CLAUDE.md`)
 - `.claude/PLANS.md`
 
@@ -215,7 +245,7 @@ A: Une fois les fichiers copiés, exécuter dans votre projet :
 Pour mettre à jour des instructions existantes : `/update-harness`.
 
 ### Q: Les agents sont-ils customisables ?
-A: Les agents sont **génériques**, la customisation se fait dans deux endroits : `.claude/CLAUDE.md` (contexte global) et les conventions par rôle (<!-- claude-only -->`.claude/skills/conventions-<rôle>/SKILL.md`<!-- /claude-only --><!-- copilot-only `.claude/instructions/<rôle>.instructions.md` -->).
+A: Les agents sont **génériques**, la customisation se fait dans deux endroits : `.claude/CLAUDE.md` (contexte global) et les conventions par rôle (<!-- claude-only -->`.claude/skills/conventions-<rôle>/SKILL.md`<!-- /claude-only --><!-- copilot-only `.github/instructions/roles/<rôle>.md`, lues uniquement par l'agent concerné -->).
 
 ### Q: Comment paralléliser les tâches entre agents ?
 A: Au sein d'une même phase uniquement, pour des tâches indépendantes (ex: plusieurs composants sans dépendance) — jamais à travers un gate. Voir skill `parallel-guide`.
@@ -230,7 +260,12 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 ## 📞 Besoin d'Aide ?
 
+<!-- claude-only -->
 1. **Lire** [`.claude/README.md`](.claude/README.md) — Guide complet
+<!-- /claude-only -->
+<!-- copilot-only
+1. **Lire** [`.github/agents/README.md`](.github/agents/README.md) — Guide complet des agents
+-->
 2. **Consulter** [`.claude/PLANS.md`](.claude/PLANS.md) — Guide des Plans d'Action
 
 ---
@@ -241,19 +276,25 @@ Après configuration, vérifier que :
 
 - [ ] `.claude/agents/` a 5 fichiers ✅
 - [ ] `.claude/skills/` présent (dossiers avec `SKILL.md`) ✅
+<!-- claude-only -->
 - [ ] Conventions par rôle remplies (aucun `[NOM_DU_PROJET]` restant) ✅
+<!-- /claude-only -->
+<!-- copilot-only
+- [ ] `.github/hooks/guard.json` présent et listé par `/env` (dossier approuvé) ✅
+- [ ] Conventions par rôle remplies dans `.github/instructions/roles/<rôle>.md` (aucun `[NOM_DU_PROJET]` restant) ✅
+-->
 - [ ] `.claude/CLAUDE.md` existe et est customisé ✅
 - [ ] `.claude/PLANS.md` est accessible ✅
 <!-- claude-only -->
 - [ ] `/agents` liste les 5 agents (modèle, outils) ✅
 - [ ] `/hooks` affiche le hook `guard.sh` (après redémarrage de session) ✅
 <!-- /claude-only -->
-- [ ] `/maina-help` répond ✅
+- [ ] `/maina-help` répond <!-- copilot-only et `copilot --agent MAINa` démarre --> ✅
 - [ ] `/arcos <question>` et `/devon <tâche>` lancent l'agent et rendent un bloc `handoff` ✅
 
 ---
 
 **C'est tout ! Vous êtes prêt à collaborer avec Claude. 🚀**
 
-Lisez [`.claude/README.md`](.claude/README.md) pour plus de détails sur chaque agent et skill.
+Lisez <!-- claude-only -->[`.claude/README.md`](.claude/README.md)<!-- /claude-only --><!-- copilot-only [`.github/agents/README.md`](.github/agents/README.md) --> pour plus de détails sur chaque agent et skill.
 

@@ -25,7 +25,8 @@ Répondre à `/maina-help` avec les sections ci-dessous, sans lancer de travail.
 En sous-agent, MAINa ne peut pas interroger 👤 : ne pas le déléguer via l'outil `Agent`.
 <!-- /claude-only -->
 <!-- copilot-only
-**Lancer MAINa** : sélectionner l'agent MAINa dans le chat, ou `/maina <besoin>`.
+**Lancer MAINa** (agent principal uniquement, jamais en sous-agent) : `/agent MAINa` dans la session, ou
+`copilot --agent MAINa` au démarrage. `/maina <besoin>` rappelle ces commandes.
 -->
 
 ## 2. Les 5 agents
@@ -59,7 +60,13 @@ séparées par un gate.
 
 | Commande | Effet |
 |---|---|
+<!-- claude-only -->
 | `/maina <besoin>` | Orchestration complète |
+<!-- /claude-only -->
+<!-- copilot-only
+| `/agent MAINa` · `copilot --agent MAINa` | Orchestration complète (MAINa agent principal) |
+| `/maina <besoin>` | Rappelle comment lancer MAINa avec ce besoin |
+-->
 | `/arcos <problème>` | Analyse d'options (lecture seule) |
 | `/devon <tâche>` | Implémentation |
 | `/qalvin <cible>` | Tests |

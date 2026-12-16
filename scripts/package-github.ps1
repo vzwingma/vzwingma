@@ -6,11 +6,11 @@
     Run scripts/sync-claude-to-github.ps1 first (the package is built from .github/ as it is on disk).
 
     Included:
-      - .github/agents/, .github/skills/, .github/instructions/ (role instruction templates)
+      - .github/agents/, .github/skills/, .github/instructions/roles/ (role convention templates),
+        .github/hooks/ (preToolUse guard)
       - .github/copilot-instructions.template.md, CHANGELOG.md, PLANS.md, README.md
-      - docs/ARCHITECTURE.template.md, docs/adr/ADR-TEMPLATE.md, docs/diagrams/
+      - docs/ARCHITECTURE.copilot.template.md (generated), docs/adr/ADR-TEMPLATE.md, docs/diagrams/
       - QUICK_START_COPILOT.md
-      - .agents/ (if present locally: optional third-party skills, e.g. caveman)
 
     Excluded (specific to this repository):
       - .github/copilot-instructions.md, .github/workflows/
@@ -46,15 +46,15 @@ if ($OutputDir -eq '') { $OutputDir = Join-Path $repoRoot 'dist' }
 if ($FileName  -eq '') { $FileName  = "copilot-templates-$(Get-Date -Format 'yyyyMMdd')" }
 
 $items = @(
-    @{ Path = '.agents'; Optional = $true }
     @{ Path = '.github/agents' }
     @{ Path = '.github/skills' }
     @{ Path = '.github/instructions' }
+    @{ Path = '.github/hooks' }
     @{ Path = '.github/copilot-instructions.template.md' }
     @{ Path = '.github/CHANGELOG.md' }
     @{ Path = '.github/PLANS.md' }
     @{ Path = '.github/README.md' }
-    @{ Path = 'docs/ARCHITECTURE.template.md' }
+    @{ Path = 'docs/ARCHITECTURE.copilot.template.md' }
     @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
     @{ Path = 'docs/diagrams'; Optional = $true }
     @{ Path = 'QUICK_START_COPILOT.md' }
