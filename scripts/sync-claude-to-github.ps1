@@ -19,6 +19,7 @@
                       .claude/CLAUDE.template.md        -> .github/copilot-instructions.template.md
       - Standalone  : CHANGELOG.md, PLANS.md, README.md
       - Quick Start : QUICK_START_CLAUDE.md             -> QUICK_START_COPILOT.md
+      - Templates   : docs/ARCHITECTURE.template.md     -> docs/ARCHITECTURE.copilot.template.md
 
     Copilot-only frontmatter (model, tools, skills, disable-model-invocation) comes from
     scripts/copilot-mapping.psd1 or is derived from the Claude frontmatter.
@@ -143,6 +144,7 @@ $rootMap = @(
     @{ Source = Join-Path $claudeBase 'PLANS.md';           Target = Join-Path $githubBase 'PLANS.md' }
     @{ Source = Join-Path $claudeBase 'README.md';          Target = Join-Path $githubBase 'README.md' }
     @{ Source = Join-Path $repoRoot 'QUICK_START_CLAUDE.md'; Target = Join-Path $repoRoot 'QUICK_START_COPILOT.md' }
+    @{ Source = Join-Path $repoRoot 'docs\ARCHITECTURE.template.md'; Target = Join-Path $repoRoot 'docs\ARCHITECTURE.copilot.template.md' }
 )
 foreach ($m in $rootMap) {
     Register-Result (Sync-StandaloneFile -SourceFile $m.Source -TargetFile $m.Target -WhatIf:$WhatIf) $m.Target

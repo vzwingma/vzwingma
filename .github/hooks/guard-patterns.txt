@@ -1,0 +1,30 @@
+# Garde-fou preToolUse (.github/hooks/guard.json) : une expression régulière par ligne, insensible à la casse,
+# compatible ERE POSIX (guard.sh) et .NET (guard.ps1). Lignes vides et commentaires (#) ignorés.
+# Source des règles : copilot-instructions.md § Règles absolues.
+# La commande est mise sur une seule ligne avant analyse (retours à la ligne et tabulations → espaces).
+# Bornes de mot portables : gauche (^|[^A-Za-z0-9_.-]) ; droite ([^A-Za-z0-9_-]|$).
+# Préfixe git : options globales tolérées entre `git` et la sous-commande (-C <dir>, --no-pager, -c k=v…) ;
+# [^;&|]* limite la recherche d'une option à la sous-commande courante.
+
+# Suppression de fichiers / répertoires
+(^|[^A-Za-z0-9_.-])(rm|rmdir|rd|del|erase|unlink|shred)([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.-])(Remove-Item|ri)([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.])--?delete([^A-Za-z0-9_-]|$)
+(File|Directory)\]::Delete\(
+\.Delete\( *(\$true|\$false)? *\)
+
+# Git irréversible
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +clean([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +reset +[^;&|]*--hard
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +push( [^;&|]*)? +(--force|--mirror|--delete|-[a-z]*[fd][a-z]*([^A-Za-z0-9_-]|$)|[+:][^ ])
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +branch( [^;&|]*)? +(-[a-z]*d[a-z]*|--delete)([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +stash +(drop|clear)([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +checkout( [^;&|]*)? +(--|\.|-f|--force)([^A-Za-z0-9_./-]|$)
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +switch( [^;&|]*)? +(-f|--force|--discard-changes)([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.-])git(\.exe)?( +-[^ ]+( +[^- ][^ ]*)?)* +restore([^A-Za-z0-9_-]|$)
+
+# SQL destructif
+(^|[^A-Za-z0-9_.-])drop +(table|database|schema|view|materialized|index|user|role|column|constraint|function|procedure|trigger|sequence|type|extension)([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.-])alter +table +[^;]* drop +
+(^|[^A-Za-z0-9_.-])truncate([^A-Za-z0-9_-]|$)
+(^|[^A-Za-z0-9_.-])delete +from +(\\*"[^" ;\\]*\\*"|[^ ;"'\\])+ *\\*(;|"|'|$)

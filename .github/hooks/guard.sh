@@ -36,12 +36,17 @@ if [ ! -r "$patterns" ]; then
   exit 0
 fi
 
+count=0
 while IFS= read -r pattern || [ -n "$pattern" ]; do
   pattern="${pattern%$'\r'}"
   case "$pattern" in '' | '#'*) continue ;; esac
+  count=$((count + 1))
   if printf '%s\n' "$cmd" | grep -Eiq -- "$pattern"; then
     json_reply deny "Commande destructive refusee par le garde-fou (.github/hooks/guard-patterns.txt, motif : $pattern). Regle absolue : le developpeur l'execute lui-meme si elle est voulue."
     exit 0
   fi
 done < "$patterns"
+if [ "$count" -eq 0 ]; then
+  json_reply ask "Garde-fou indisponible (guard-patterns.txt ne contient aucun motif) : confirmer la commande."
+fi
 exit 0

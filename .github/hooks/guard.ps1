@@ -11,9 +11,11 @@ try {
     } catch { } # payload illisible : analyse du texte brut
     $command = $command -replace '[\r\n\t]', ' ' # une seule ligne : un DELETE … suivi de WHERE à la ligne n'est pas refusé
 
-    foreach ($line in Get-Content -LiteralPath (Join-Path $PSScriptRoot 'guard-patterns.txt') -Encoding UTF8) {
-        $pattern = $line.Trim()
-        if (-not $pattern -or $pattern.StartsWith('#')) { continue }
+    $patterns = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'guard-patterns.txt') -Encoding UTF8 |
+        ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
+    if ($patterns.Count -eq 0) { throw 'guard-patterns.txt ne contient aucun motif' }
+
+    foreach ($pattern in $patterns) {
         if ([regex]::IsMatch($command, $pattern, 'IgnoreCase')) {
             @{
                 permissionDecision       = 'deny'

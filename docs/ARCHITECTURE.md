@@ -109,7 +109,8 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 ├── QUICK_START_COPILOT.md        # Démarrage rapide Copilot (généré)
 ├── docs/
 │   ├── ARCHITECTURE.md           # Ce fichier
-│   ├── ARCHITECTURE.template.md  # Template à copier dans les projets
+│   ├── ARCHITECTURE.template.md  # Template à copier dans les projets (Claude)
+│   ├── ARCHITECTURE.copilot.template.md  # Même template, généré pour Copilot
 │   ├── adr/                      # ADR + ADR-TEMPLATE.md
 │   ├── diagrams/                 # Diagrammes d'orchestration (Mermaid, PlantUML)
 │   └── plans/                    # Plans d'Action, rapports, archive/ (ADR 004)
@@ -177,7 +178,8 @@ du harnais. `.copilotignore` n'est pas documenté comme mécanisme CLI ; `/dist/
 | `.claude/skills/conventions-*/SKILL.md` | Conventions par rôle (placeholders) |
 | `.claude/skills/plan-creation/templates/plan.template.md` | Modèle de Plan d'Action (avec journal des gates) |
 | `.claude/skills/plan-phase-execution/templates/phase-report.template.md` | Modèle de rapport de phase |
-| `docs/ARCHITECTURE.template.md` | Template `docs/ARCHITECTURE.md` |
+| `docs/ARCHITECTURE.template.md` | Template `docs/ARCHITECTURE.md` (source, chemins Claude) |
+| `docs/ARCHITECTURE.copilot.template.md` | Même template généré pour Copilot CLI (chemins `.github/`) — ne pas éditer |
 | `docs/adr/ADR-TEMPLATE.md` | Template ADR |
 | `.claude/settings.template.json` | Permissions + hook de garde à fusionner dans `.claude/settings.json` |
 

@@ -136,6 +136,7 @@ function ConvertTo-CopilotText {
     $r = $r.Replace('QUICK_START_CLAUDE', 'QUICK_START_COPILOT')
     $r = $r.Replace('CLAUDE.template.md', 'copilot-instructions.template.md')
     $r = $r.Replace('CLAUDE.md', 'copilot-instructions.md')
+    $r = $r.Replace('ARCHITECTURE.template.md', 'ARCHITECTURE.copilot.template.md')
 
     $r = $r.Replace('Claude Code', 'GitHub Copilot')
     $r = [regex]::Replace($r, '\bClaude\b(?!\s+(Sonnet|Opus|Haiku|Fable)\b)', 'Copilot')

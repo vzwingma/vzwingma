@@ -13,7 +13,7 @@ Consignes de l'utilisateur (optionnel) : $ARGUMENTS
 > ce skill ne les modifie pas.
 >
 > Modèles requis dans `<src>` : `.github/PLANS.md`, `.github/copilot-instructions.template.md`,
-> `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.template.md`, `docs/ARCHITECTURE.template.md`,
+> `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.template.md`, `docs/ARCHITECTURE.copilot.template.md`,
 > `docs/adr/ADR-TEMPLATE.md`. Absents → lister les fichiers manquants et s'arrêter.
 
 ## 1. Détecter l'état du projet
@@ -60,7 +60,7 @@ Valeur non déterminable depuis le code → conserver le placeholder et le signa
 
 ## 5. Documentation de base
 
-- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` et le remplir.
+- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.copilot.template.md` et le remplir.
 - `docs/adr/` absent → le créer avec `<src>/docs/adr/ADR-TEMPLATE.md`.
 - `.github/PLANS.md` absent → le copier depuis `<src>/.github/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
