@@ -42,12 +42,14 @@
         Skill           = 'no verified tool alias; skills are loaded through the explicit loading notice of the profile'
     }
 
-    # Per-agent Copilot-only fields (override anything derived from .claude/).
-    # 'agents' is NOT verified for Copilot CLI (U3): informational only, never a guard. Kept for MAINa
-    # only (the sole role with the Agent tool); no 'agents' field for the other roles (incl. ARCos).
+    # Per-agent Copilot-only fields (override anything derived from .claude/). Keys other than model, tools
+    # and skills are emitted as-is after 'model'.
+    # MAINa: 'agents' is NOT a Copilot CLI field (ignored with a warning, CLI 1.0.128): not emitted.
+    # 'disable-model-invocation: true' = main session agent only (copilot --agent MAINa / /agent MAINa),
+    # never delegated as a sub-agent (its human gates need a direct exchange with the developer).
     Agents = @{
         MAINa = @{
-            agents = '["ARCos", "DEVon", "QALvin", "DOCly"]'
+            'disable-model-invocation' = 'true'
         }
     }
 }

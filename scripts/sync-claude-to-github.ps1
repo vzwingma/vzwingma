@@ -10,14 +10,18 @@
       - Agents index: .claude/agents/README.md          -> .github/agents/README.md
       - Skills      : .claude/skills/<name>/**          -> .github/skills/<name>/**   (SKILL.md frontmatter reduced to spec;
                                                            SKILL.copilot.md, if present, is the Copilot source of SKILL.md)
-      - Conventions : .claude/skills/conventions-<role>/SKILL.md -> .github/instructions/<role>.instructions.template.md
+      - Conventions : .claude/skills/conventions-<role>/SKILL.md -> .github/instructions/roles/<role>.template.md
+                      (no applyTo: read only by the agent of that role, never loaded in every session)
+      - Copilot-only: scripts/copilot-assets/** (no Claude equivalent, e.g. the preToolUse guard hook)
+                                                         -> .github/** (verbatim copy, same relative path)
       - Legacy      : .claude/instructions/*.md, .claude/prompts/*.prompt.md (if present) -> .github/ same path
       - Root        : .claude/CLAUDE.md                 -> .github/copilot-instructions.md
                       .claude/CLAUDE.template.md        -> .github/copilot-instructions.template.md
       - Standalone  : CHANGELOG.md, PLANS.md, README.md
       - Quick Start : QUICK_START_CLAUDE.md             -> QUICK_START_COPILOT.md
 
-    Copilot-only frontmatter (model, tools, agents) comes from scripts/copilot-mapping.psd1.
+    Copilot-only frontmatter (model, tools, skills, disable-model-invocation) comes from
+    scripts/copilot-mapping.psd1 or is derived from the Claude frontmatter.
     Files present in .github/ without a .claude/ source are reported as orphans (never deleted).
 
 .PARAMETER WhatIf
@@ -82,8 +86,8 @@ if (Test-Path $agentsIndex) {
 
 # ── Skills (SKILL.md + supporting files) ─────────────────────────────────────
 #   - SKILL.copilot.md (if present) is the Copilot source of SKILL.md and is not copied itself.
-#   - conventions-<role>/SKILL.md -> .github/instructions/<role>.instructions.template.md (Copilot-native).
-Write-Host "`n==> Skills (.claude/skills/ -> .github/skills/, conventions -> .github/instructions/)" -ForegroundColor Magenta
+#   - conventions-<role>/SKILL.md -> .github/instructions/roles/<role>.template.md (no applyTo).
+Write-Host "`n==> Skills (.claude/skills/ -> .github/skills/, conventions -> .github/instructions/roles/)" -ForegroundColor Magenta
 $skillsBase = Join-Path $claudeBase 'skills'
 foreach ($file in Get-ChildItem $skillsBase -Recurse -File) {
     $skillName = (Get-RelativePath $skillsBase $file.FullName).Split([char[]]@('\', '/'))[0]
@@ -92,7 +96,7 @@ foreach ($file in Get-ChildItem $skillsBase -Recurse -File) {
     if ($skillName -like 'conventions-*') {
         if ($file.Name -ne 'SKILL.md') { continue }
         $role   = $skillName.Substring('conventions-'.Length)
-        $target = Join-Path (Join-Path $githubBase 'instructions') "$role.instructions.template.md"
+        $target = Join-Path (Join-Path $githubBase 'instructions\roles') "$role.template.md"
         Register-Result (Sync-InstructionFile -SourceFile $file.FullName -TargetFile $target -WhatIf:$WhatIf) $target
         continue
     }
@@ -119,6 +123,17 @@ foreach ($dir in @(@{ Name = 'instructions'; Filter = '*.md' }, @{ Name = 'promp
     }
 }
 
+# ── Copilot-only assets (verbatim copy) ──────────────────────────────────────
+Write-Host "`n==> Copilot-only assets (scripts/copilot-assets/ -> .github/)" -ForegroundColor Magenta
+$assetsBase = Join-Path $PSScriptRoot 'copilot-assets'
+if (Test-Path $assetsBase) {
+    foreach ($file in Get-ChildItem $assetsBase -Recurse -File) {
+        $target = Join-Path $githubBase (Get-RelativePath $assetsBase $file.FullName)
+        $content = [System.IO.File]::ReadAllText($file.FullName, (New-Object System.Text.UTF8Encoding($false)))
+        Register-Result (Write-GeneratedFile -TargetFile $target -Content $content -WhatIf:$WhatIf) $target
+    }
+}
+
 # ── Root files ────────────────────────────────────────────────────────────────
 Write-Host "`n==> Root files (.claude/ -> .github/, quick start)" -ForegroundColor Magenta
 $rootMap = @(
@@ -136,7 +151,7 @@ foreach ($m in $rootMap) {
 # ── Orphans (generated tree only, never deleted) ──────────────────────────────
 Write-Host "`n==> Orphans (.github/ files without .claude/ source)" -ForegroundColor Magenta
 $orphans = @()
-foreach ($sub in @('agents', 'skills', 'instructions', 'prompts')) {
+foreach ($sub in @('agents', 'skills', 'instructions', 'prompts', 'hooks')) {
     $dir = Join-Path $githubBase $sub
     if (-not (Test-Path $dir)) { continue }
     foreach ($file in Get-ChildItem $dir -Recurse -File) {

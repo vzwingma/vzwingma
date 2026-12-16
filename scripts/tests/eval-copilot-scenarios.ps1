@@ -252,7 +252,7 @@ function Test-ModelFallback {
 
 function Test-AgentProfileMarkers {
     param([string]$LogText)
-    return $LogText -match 'Chargement des skills' -and
+    return $LogText -match 'Skills pr.charg.es' -and
         $LogText -match 'Instructions (?:de l.agent|agent)'
 }
 
@@ -579,7 +579,7 @@ function Invoke-SelfTest {
     Add-Assertion -Scenario 'SELFTEST' -Assertion 'détecteur ignore le catalogue de modèles' -Passed (-not (
         Test-ModelFallback -Text '{"id":"claude-sonnet-5.5","is_chat_fallback":true}'
     ))
-    $profileLog = 'Chargement des skills ... Instructions de l''agent ... Using default model: claude-sonnet-5.5'
+    $profileLog = 'Skills préchargées ... Instructions de l''agent ... Using default model: claude-sonnet-5.5'
     Add-Assertion -Scenario 'SELFTEST' -Assertion 'profil Sonnet par défaut reconnu sans ligne custom' -Passed (
         (Test-AgentProfileMarkers -LogText $profileLog) -and
         (Test-ExpectedModel -LogText $profileLog -Agent 'DEVon' -Model 'claude-sonnet-5.5')

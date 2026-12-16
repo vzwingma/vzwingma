@@ -14,7 +14,7 @@ skills:
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.9 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.10 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -24,7 +24,9 @@ Conventions projet : skill `conventions-qa` (préchargé) — **prioritaires** s
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
 <!-- /claude-only -->
 <!-- copilot-only
-Au démarrage, lire `.claude/instructions/qa.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
+Au démarrage, lire `.claude/instructions/roles/qa.md` s'il existe : spécificités projet **prioritaires** sur les
+valeurs génériques. Absent → conventions génériques de `.claude/instructions/roles/qa.template.md` (placeholders
+`[...]` ignorés).
 -->
 
 ## Rôle et responsabilités

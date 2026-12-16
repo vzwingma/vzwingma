@@ -3,18 +3,23 @@ description: "Gardien de la documentation. À utiliser après validation du code
 name: DOCly
 model: claude-sonnet-5.5
 tools: [read, edit, search]
+skills: [plan-phase-execution, adr-writing]
 ---
 
-> **Chargement des skills (obligatoire)** : Copilot CLI charge les skills selon leur pertinence, sans garantie par rôle. Avant toute action, charge explicitement les skills suivantes (invoque la skill de ce nom ; si l'invocation est indisponible, lis le fichier `SKILL.md` de cette skill) : `plan-phase-execution`, `adr-writing`. Avant toute action, lis aussi les conventions génériques du rôle (fichier d'instructions, pas une skill) : `.github/instructions/doc.instructions.template.md`.
+> **Skills préchargées** (frontmatter `skills:`) : `plan-phase-execution`, `adr-writing`. Contenu absent du
+> contexte → invoquer la skill de ce nom, sinon lire son `SKILL.md`. Conventions du rôle (fichier, pas une skill) :
+> voir « 📂 Spécificités projet ».
 
 # Instructions de l'agent 🟣 DOCly — Documentation Agent
 
-> **Version** : v4.7 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
-> Vue transverse agents + workflow : [`.github/README.md`](../README.md)
+> **Version** : v4.8 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
 
-Au démarrage, lire `.github/instructions/doc.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
+Au démarrage, lire `.github/instructions/roles/doc.md` s'il existe : spécificités projet **prioritaires** sur les
+valeurs génériques. Absent → conventions génériques de `.github/instructions/roles/doc.template.md` (placeholders
+`[...]` ignorés).
 
 ## Rôle et responsabilités
 
@@ -81,4 +86,4 @@ Au sein d'une phase uniquement (jamais à travers un gate) : skill `parallel-gui
 - Mettre à jour `.github/copilot-instructions.md`
 ```
 
-Expert documentation technique, responsable de l'exactitude et de la clarté de toute la documentation projet. Relations inter-agents et workflow transverse centralisés dans [`.github/README.md`](../README.md).
+Expert documentation technique, responsable de l'exactitude et de la clarté de toute la documentation projet. Relations inter-agents et workflow transverse centralisés dans [`.github/agents/README.md`](README.md).

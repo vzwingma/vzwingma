@@ -7,23 +7,27 @@ description: "Initialise le harnais multi-agents dans un projet (nouveau ou exis
 
 Consignes de l'utilisateur (optionnel) : $ARGUMENTS
 
-> **Source des modèles** (`<src>` ci-dessous) :
-> - **plugin `vzw-agents`** (recommandé) : `${CLAUDE_PLUGIN_ROOT}` — agents, skills génériques et garde-fou viennent
->   du plugin : ne **pas** les copier dans le projet ;
-> - **copie du dépôt transverse** : racine du projet, avec `.github/agents/` (5 agents) et `.github/skills/` copiés.
+> **Source des modèles** (`<src>` ci-dessous) : racine du projet après copie du dépôt transverse
+> (`QUICK_START_COPILOT.md`, étape 1), ou chemin d'une copie locale du dépôt transverse fourni par 👤.
+> Agents (`.github/agents/`), skills (`.github/skills/`) et garde-fou (`.github/hooks/`) sont copiés tels quels :
+> ce skill ne les modifie pas.
 >
-> Modèles requis dans `<src>` : `.github/PLANS.md`, `.github/copilot-instructions.template.md`, `.github/skills/conventions-*/`,
-> `docs/ARCHITECTURE.template.md`, `docs/adr/ADR-TEMPLATE.md`. Absents → lister les fichiers manquants et s'arrêter.
+> Modèles requis dans `<src>` : `.github/PLANS.md`, `.github/copilot-instructions.template.md`,
+> `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.template.md`, `docs/ARCHITECTURE.template.md`,
+> `docs/adr/ADR-TEMPLATE.md`. Absents → lister les fichiers manquants et s'arrêter.
 
 ## 1. Détecter l'état du projet
 
 - **Nouveau** : pas de `.github/copilot-instructions.md` → partir de `<src>/.github/copilot-instructions.template.md`.
 - **Existant** : `.github/copilot-instructions.md` présent → **conserver** ses sections projet, ne remplacer que les
   sections génériques (agents, workflow, plans) par celles du template.
-- **Ancien format** : fichiers `.github/instructions/*.instructions.md` présents → reprendre leurs valeurs
-  dans les conventions par rôle (étape 4), puis signaler à 👤 que ces fichiers peuvent être retirés.
-- **Plans dans `.github/plans/`** (ancien emplacement, chemin protégé : chaque écriture demande confirmation) →
-  proposer `git mv .github/plans docs/plans` et mettre à jour les liens (ADR 004 du dépôt transverse).
+- **Ancien format** : fichiers `.github/instructions/{orchestrator,architect,dev,qa,doc}.instructions.md` présents →
+  Copilot les charge dans **toutes** les sessions (motif `*.instructions.md`). Reprendre leurs valeurs dans
+  `.github/instructions/roles/<rôle>.md` (étape 4), puis signaler à 👤 que ces anciens fichiers peuvent être retirés
+  (ne pas les supprimer soi-même — règles absolues).
+- **Plans dans `.github/plans/`** (ancien emplacement) → proposer `git mv .github/plans docs/plans` et mettre à jour
+  les liens.
+- **Garde-fou** : `.github/hooks/guard.json` absent → le signaler (à copier depuis le dépôt transverse).
 
 ## 2. Analyser le projet
 
@@ -45,25 +49,23 @@ Sources utiles : `README.md`, manifestes de dépendances, config lint/format, CI
 
 ## 4. Remplir les conventions par rôle
 
-Créer les fichiers d'instructions par rôle depuis les templates `.github/instructions/*.instructions.template.md` :
-`orchestrator`, `architect`, `dev`, `qa`, `doc` → `.github/instructions/<rôle>.instructions.md` (sans `.template`),
-puis remplir leurs placeholders avec les valeurs de l'étape 2.
+Pour chaque rôle `orchestrator`, `architect`, `dev`, `qa`, `doc` : copier
+`<src>/.github/instructions/roles/<rôle>.template.md` en `.github/instructions/roles/<rôle>.md` (sans `.template`),
+puis remplir ses placeholders avec les valeurs de l'étape 2.
 
-La cible documentée est GitHub Copilot CLI uniquement ; VS Code et cloud agent sont hors périmètre. Les
-skills CLI sont chargées selon pertinence, sans sélection déterministe par rôle. Les profils générés
-portent donc une consigne explicite de chargement.
+Ne pas ajouter `applyTo` ni renommer en `*.instructions.md` : ces fichiers ne doivent pas être chargés
+automatiquement par Copilot ; chaque agent lit uniquement le sien.
 
 Valeur non déterminable depuis le code → conserver le placeholder et le signaler.
 
-
-## 6. Documentation de base
+## 5. Documentation de base
 
 - `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` et le remplir.
 - `docs/adr/` absent → le créer avec `<src>/docs/adr/ADR-TEMPLATE.md`.
 - `.github/PLANS.md` absent → le copier depuis `<src>/.github/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
 
-## 7. Livrer
+## 6. Livrer
 
 Résumer : fichiers créés/modifiés, valeurs détectées (avec leur source), **placeholders restants**,
 points à valider par 👤.
@@ -71,11 +73,10 @@ points à valider par 👤.
 ## ✅ Checklist
 
 - [ ] `.github/copilot-instructions.md` créé ou fusionné, sections génériques intactes
-- [ ] Conventions des 5 rôles remplies (placeholders restants listés)
+- [ ] Conventions des 5 rôles remplies dans `.github/instructions/roles/<rôle>.md` (placeholders restants listés)
+- [ ] Ancien format `.github/instructions/<rôle>.instructions.md` signalé s'il existe
 - [ ] Commandes build/lint/test réelles renseignées
 - [ ] `docs/ARCHITECTURE.md` et `docs/adr/` présents
+- [ ] Garde-fou `.github/hooks/guard.json` présent (sinon signalé)
 - [ ] Aucune référence à un fichier inexistant
 - [ ] Langue française pour le texte narratif
-
-Après toute modification de la source `.github/`, régénérer la projection avec
-`scripts/sync-claude-to-github.ps1`, puis contrôler avec `-Check` et `scripts/check-harness.ps1`.

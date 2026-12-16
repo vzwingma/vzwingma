@@ -1,6 +1,5 @@
 ---
 description: "Conventions architecturales du projet [NOM_DU_PROJET] pour 🟠 ARCos : couches, état, accès réseau, routage, bibliothèques autorisées, intégrations externes. Prioritaire sur le générique."
-applyTo: "**"
 ---
 
 # Conventions projet — [NOM_DU_PROJET] (architecture)

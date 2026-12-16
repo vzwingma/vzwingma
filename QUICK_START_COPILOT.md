@@ -13,18 +13,16 @@ Si vous avez un **nouveau projet** et voulez initialiser Copilot rapidement :
 
 ```bash
 # Depuis ce dépôt vers votre projet
-cp -r .github/agents <votre_projet>/.github/
-cp -r .github/skills <votre_projet>/.github/
+cp -r .github/agents .github/skills .github/hooks <votre_projet>/.github/
+mkdir -p <votre_projet>/.github/instructions/roles <votre_projet>/docs/adr
+cp .github/instructions/roles/*.template.md <votre_projet>/.github/instructions/roles/
 cp .github/PLANS.md .github/copilot-instructions.template.md <votre_projet>/.github/
-mkdir -p <votre_projet>/docs/adr
 cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
 cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
 ```
-GitHub Copilot CLI : ne copier aucune projection à la main. Depuis la source `.github/`, générer
-`.github/` avec `scripts/sync-claude-to-github.ps1`, puis vérifier avec `-Check`.
 
-La cible vérifiée est la CLI Copilot (`1.0.99-0`, puis `1.0.99-1`). VS Code et cloud agent sont hors
-périmètre.
+La cible vérifiée est la CLI Copilot (`1.0.128-0`). VS Code et cloud agent sont hors périmètre.
+Le garde-fou `.github/hooks/` ne s'active qu'une fois le dossier du projet approuvé (« trusted ») par Copilot.
 
 ### 2️⃣ Initialiser les Instructions
 
@@ -63,12 +61,13 @@ Modèles prêts à l'emploi pour différents rôles :
 
 ### 📋 Templates
 - **`copilot-instructions.template.md`** — Template générique à customiser
-- **`skills/conventions-<rôle>/`** — conventions projet par agent (templates remplis par `/init-harness`)
+- **`instructions/roles/<rôle>.template.md`** — conventions projet par agent (remplies par `/init-harness` en `<rôle>.md`)
+- **`hooks/`** — garde-fou `preToolUse` contre les commandes shell destructives
 - **`PLANS.md`** — Guide pour orchestrer le travail multi-phases
 - **`/init-harness`, `/update-harness`** — initialisation et mise à jour automatiques
 
 ### 📖 Documentation
-- **`.github/README.md`** — Guide complet du dépôt
+- **`.github/agents/README.md`** — Guide complet des agents
 
 ---
 
@@ -104,11 +103,12 @@ Pour une demande structurante, utilisez MAINa comme point d'entrée. L'objectif 
 
 ### 1️⃣ Activer MAINa
 
-Lancer **MAINa** dans GitHub Copilot CLI (`copilot --agent MAINa`) ou `/agent MAINa`. Aide intégrée :
+Lancer **MAINa** comme agent principal de session : `copilot --agent MAINa`, ou `/agent MAINa` dans une session
+ouverte (MAINa n'est jamais délégué en sous-agent : ses gates exigent un échange direct avec vous). Aide intégrée :
 `/maina-help`.
 
-Chaque profil généré demande explicitement le chargement de ses skills. La CLI les sélectionne selon
-pertinence ; `.github/skills/` l'emporte sur `.github/skills/` à nom identique.
+Chaque agent précharge ses skills via le champ `skills:` de son frontmatter ; les autres skills restent
+chargées selon pertinence par la CLI.
 
 ### 2️⃣ Expliquer la demande
 
@@ -148,9 +148,9 @@ demande une décision `GO` / `AJUSTER` / `STOP`, consignée dans le journal des 
 
 `AJUSTER` relance le même agent avec vos retours ; rien n'avance sans `GO`.
 
-Les scénarios AP 006 ont observé l'arrêt de MAINa au Gate #0 en mode `-p`, mais cet arrêt n'est pas une
-garantie native générale. Gardes, exclusion des chemins, frontières DEVon/QALvin/DOCly et arrêt aux autres
-gates restent des comportements observés ou portés par la prose.
+L'arrêt de MAINa à chaque gate repose sur ses instructions, pas sur une garantie native de la CLI. Le garde-fou
+`.github/hooks/` refuse les commandes shell destructives ; l'exclusion des chemins (`.copilotignore`) et les
+frontières DEVon/QALvin/DOCly restent portées par la prose des agents.
 
 ---
 
@@ -161,12 +161,17 @@ A:
 ```bash
 git clone <ce_repo> copilot-templates
 cp -r copilot-templates/.github/* mon-projet/.github/
+mkdir -p mon-projet/docs/adr
+cp copilot-templates/docs/ARCHITECTURE.template.md mon-projet/docs/
+cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
 ```
 
 ### Q: Est-ce que je dois tout copier ?
 A: Non ! Minimum requis :
 - `.github/agents/` (5 fichiers)
-- `.github/skills/` (un dossier par skill avec `SKILL.md`, conventions par rôle incluses)
+- `.github/skills/` (un dossier par skill avec `SKILL.md`)
+- `.github/hooks/` (garde-fou)
+- `.github/instructions/roles/*.template.md` (5 conventions par rôle)
 - `.github/copilot-instructions.template.md` (`/init-harness` génère `copilot-instructions.md`)
 - `.github/PLANS.md`
 
@@ -179,7 +184,7 @@ A: Une fois les fichiers copiés, exécuter dans votre projet :
 Pour mettre à jour des instructions existantes : `/update-harness`.
 
 ### Q: Les agents sont-ils customisables ?
-A: Les agents sont **génériques**, la customisation se fait dans deux endroits : `.github/copilot-instructions.md` (contexte global) et les conventions par rôle (`.github/instructions/<rôle>.instructions.md`).
+A: Les agents sont **génériques**, la customisation se fait dans deux endroits : `.github/copilot-instructions.md` (contexte global) et les conventions par rôle (`.github/instructions/roles/<rôle>.md`, lues uniquement par l'agent concerné).
 
 ### Q: Comment paralléliser les tâches entre agents ?
 A: Au sein d'une même phase uniquement, pour des tâches indépendantes (ex: plusieurs composants sans dépendance) — jamais à travers un gate. Voir skill `parallel-guide`.
@@ -194,7 +199,7 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 ## 📞 Besoin d'Aide ?
 
-1. **Lire** [`.github/README.md`](.github/README.md) — Guide complet
+1. **Lire** [`.github/agents/README.md`](.github/agents/README.md) — Guide complet des agents
 2. **Consulter** [`.github/PLANS.md`](.github/PLANS.md) — Guide des Plans d'Action
 
 ---
@@ -205,15 +210,16 @@ Après configuration, vérifier que :
 
 - [ ] `.github/agents/` a 5 fichiers ✅
 - [ ] `.github/skills/` présent (dossiers avec `SKILL.md`) ✅
-- [ ] Conventions par rôle remplies (aucun `[NOM_DU_PROJET]` restant) ✅
+- [ ] `.github/hooks/guard.json` présent et listé par `/env` (dossier approuvé) ✅
+- [ ] Conventions par rôle remplies dans `.github/instructions/roles/<rôle>.md` (aucun `[NOM_DU_PROJET]` restant) ✅
 - [ ] `.github/copilot-instructions.md` existe et est customisé ✅
 - [ ] `.github/PLANS.md` est accessible ✅
-- [ ] `/maina-help` répond ✅
+- [ ] `/maina-help` répond et `copilot --agent MAINa` démarre ✅
 - [ ] `/arcos <question>` et `/devon <tâche>` lancent l'agent et rendent un bloc `handoff` ✅
 
 ---
 
 **C'est tout ! Vous êtes prêt à collaborer avec Copilot. 🚀**
 
-Lisez [`.github/README.md`](.github/README.md) pour plus de détails sur chaque agent et skill.
+Lisez [`.github/agents/README.md`](.github/agents/README.md) pour plus de détails sur chaque agent et skill.
 

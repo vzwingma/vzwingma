@@ -69,15 +69,16 @@ Nouveau projet
 | **Chargement par plateforme** | Claude : skills préchargées par agent ; Copilot CLI : skills chargées selon pertinence, consigne explicite dans chaque profil |
 | **Gates humains** | Gate #0 → #4 ; seul l'agent principal (MAINa) peut interroger 👤 |
 | **Source unique** | `.claude/` ; Copilot généré et vérifié (`-Check`) |
-| **Garde-fous par plateforme** | Claude : `settings.json` + hook ; Copilot CLI : contrôles de projection et comportements observés, aucune garde native déterministe prouvée |
+| **Garde-fous par plateforme** | Claude : `settings.json` + hook ; Copilot CLI : hook `preToolUse` `.github/hooks/guard.json` (commandes shell destructives) + contrôles de projection |
 
 ### Modèle Claude-first : source unique + génération Copilot
 
 Les agents, skills et templates sont **écrits une seule fois** dans `.claude/` (source de vérité, optimisée
 Claude Code), puis **générés** vers `.github/` pour GitHub Copilot CLI par
 `scripts/sync-claude-to-github.ps1` : frontmatter dérivé (`scripts/copilot-mapping.psd1`), substitution de
-chemins/termes, blocs `claude-only` / `copilot-only`, conventions →
-`.github/instructions/*.instructions.template.md`. La génération est idempotente et `-Check` détecte la
+chemins/termes, blocs `claude-only` / `copilot-only` / `copilot-literal`, variantes `SKILL.copilot.md`,
+conventions → `.github/instructions/roles/<role>.template.md`, fichiers propres à Copilot copiés depuis
+`scripts/copilot-assets/` (hook garde-fou `.github/hooks/`). La génération est idempotente et `-Check` détecte la
 dérive. VS Code et cloud agent sont hors périmètre de cette vérification. Voir
 [ADR 003](adr/003-claude-first-copilot-genere.md) (remplace [ADR 002](adr/002-claude-miroir-genere.md)).
 
@@ -91,10 +92,11 @@ et `Skill` sont signalés et non projetés. ARCos reçoit `[read, search, web]`.
 `opus` → `claude-opus-5.5` et `sonnet` → `claude-sonnet-5.5`; un modèle inconnu peut avertir, revenir au
 défaut et conserver un code `0`.
 
-La CLI lit `.github/skills/` et `.claude/skills/`, avec priorité `.github/` à nom identique. Les 19 skills
-sont chargées selon pertinence, non de façon déterministe ; chaque profil généré porte une consigne explicite.
-Les conventions deviennent `.github/instructions/<role>.instructions.template.md`. Le champ `agents` de
-MAINa reste informatif et non vérifié.
+Le champ Claude `skills:` devient le champ Copilot `skills:` (préchargement vérifié avec la CLI `1.0.128-0`,
+sans restriction des autres skills), sans les skills `conventions-<role>` : celles-ci deviennent
+`.github/instructions/roles/<role>.template.md`, sans `applyTo`, lues uniquement par l'agent du rôle. MAINa
+reçoit `disable-model-invocation: true` (agent principal uniquement, jamais délégué) et aucun champ `agents`
+(inexistant côté Copilot).
 
 ---
 
@@ -131,11 +133,11 @@ MAINa reste informatif et non vérifié.
 
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
-| ⚫ MAINa | `Maina.agent.md` | v1.7 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
-| 🟠 ARCos | `Arcos.agent.md` | v4.11 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.8 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.9 | `sonnet` | Tests et couverture |
-| 🟣 DOCly | `Docly.agent.md` | v4.7 | `sonnet` | Documentation, ADR |
+| ⚫ MAINa | `Maina.agent.md` | v1.8 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
+| 🟠 ARCos | `Arcos.agent.md` | v4.12 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
+| 🔵 DEVon | `Devon.agent.md` | v4.9 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.10 | `sonnet` | Tests et couverture |
+| 🟣 DOCly | `Docly.agent.md` | v4.8 | `sonnet` | Documentation, ADR |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).
 Les sous-agents n'ont pas accès à `AskUserQuestion` : ils remontent leurs questions (`❓ Questions pour 👤`)

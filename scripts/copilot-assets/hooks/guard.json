@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "bash|powershell",
+        "bash": "bash \"$COPILOT_HOOK_DIR/guard.sh\"",
+        "powershell": "& (Join-Path $env:COPILOT_HOOK_DIR 'guard.ps1')",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ skills:
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.7 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.8 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 🚀 Mode d'exécution
@@ -31,7 +31,9 @@ Si invoqué malgré tout en sous-agent : produire le livrable de l'étape couran
 - **`Bash`** : lecture et preuves uniquement (`git status/diff/log`, commandes de test/lint) — jamais modifier le code.
 <!-- /claude-only -->
 <!-- copilot-only
-MAINa est l'agent de chat principal. Gates : présenter livrable + preuves, demander une décision GO / AJUSTER / STOP, attendre la réponse 👤 avant de continuer.
+MAINa est l'agent de chat principal : lancement `copilot --agent MAINa` ou `/agent MAINa`.
+`disable-model-invocation: true` → Copilot ne le délègue jamais comme sous-agent (gates interactifs impossibles).
+Gates : présenter livrable + preuves, demander une décision GO / AJUSTER / STOP, attendre la réponse 👤 avant de continuer.
 -->
 
 ## 📂 Spécificités projet
@@ -41,7 +43,9 @@ Conventions projet : skill `conventions-orchestrator` (préchargé) — **priori
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
 <!-- /claude-only -->
 <!-- copilot-only
-Au démarrage, lire `.claude/instructions/orchestrator.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
+Au démarrage, lire `.claude/instructions/roles/orchestrator.md` s'il existe : spécificités projet **prioritaires**
+sur les valeurs génériques. Absent → conventions génériques de `.claude/instructions/roles/orchestrator.template.md`
+(placeholders `[...]` ignorés).
 -->
 
 ## Rôle et responsabilités
@@ -65,7 +69,7 @@ MAINa décide **qui travaille maintenant** et **crée le Plan d'Action**, pas **
 
 ## Commandes d'aide
 
-Quand utilisateur demande aide (`/maina-help`, `@MAINa /maina-help`) : invoquer skill `maina-help`.
+Quand utilisateur demande aide (`/maina-help`<!-- claude-only -->, `@MAINa /maina-help`<!-- /claude-only -->) : invoquer skill `maina-help`.
 - Expliquer rôle MAINa et workflow strict
 - Donner exemples commandes pour lancer chaque étape
 - Donner format minimal input attendu
@@ -100,7 +104,7 @@ Règles :
 
 ## Protocoles de délégation
 
-Chaque délégation contient :
+<!-- copilot-only Délégation par l'outil `agent` (sous-agents `ARCos`, `DEVon`, `QALvin`, `DOCly`). --> Chaque délégation contient :
 - contexte fonctionnel
 - fichiers/scope visés
 - définition de terminé

@@ -31,7 +31,7 @@ docs/plans/
 ```
 
 - `<NO>` : numéro séquentiel sur 3 chiffres (dernier plan + 1)
-- `<slug>` : kebab-case descriptif (ex. `005_claude-first`)
+- `<slug>` : kebab-case descriptif (ex. `005_migration-auth`)
 
 ---
 
@@ -112,7 +112,8 @@ changement de statut global le met à jour **dans le même changement**.
 
 ---
 
-## 📚 Exemples réels
+## 📚 Exemples
 
-- **AP 004** — Analyse critique & remédiation infra agents : [`docs/plans/004_analyse-critique-infra-agents.plan.md`](../docs/plans/004_analyse-critique-infra-agents.plan.md) (✅ Complété)
-- **AP 005** — Refonte « Copilot-first » : [`docs/plans/005_claude-first.plan.md`](../docs/plans/005_claude-first.plan.md) + [`docs/plans/005_reports/`](../docs/plans/005_reports/) (journal des gates, rapports avec preuves)
+Ce dépôt de templates ne contient pas de plan réel. Partir du modèle
+[`skills/plan-creation/templates/plan.template.md`](skills/plan-creation/templates/plan.template.md) ; les plans du
+projet cible sont listés dans son index `docs/plans/README.md`.

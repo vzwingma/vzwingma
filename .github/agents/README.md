@@ -4,27 +4,37 @@ Système orchestré de 5 agents spécialisés pour structurer développement via
 
 ## ⚙️ Configuration
 
-Modèle, outils et sous-agents autorisés : voir le frontmatter de chaque `*.agent.md`.
+Modèle, outils et skills préchargées : voir le frontmatter de chaque `*.agent.md`.
 
 ### Périmètre vérifié
 
-Cette projection vise uniquement GitHub Copilot CLI. Versions observées : `1.0.99-0`, puis `1.0.99-1`.
-VS Code et cloud agent sont hors périmètre ; aucune affirmation de support ou de parité ne s'applique à ces
-surfaces.
+Cible : GitHub Copilot CLI uniquement (vérifié avec `1.0.128-0`). VS Code et cloud agent sont hors périmètre ;
+aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 
-Les cinq profils sont générés depuis `.github/`. Les outils sont dérivés par
-`scripts/copilot-mapping.psd1` ; ARCos reçoit `[read, search, web]`. Les alias source sont `opus` →
-`claude-opus-5.5` et `sonnet` → `claude-sonnet-5.5`. Le champ `agents` de MAINa est informatif et non vérifié.
+| Agent | Modèle | Outils | Skills préchargées (`skills:`) |
+|---|---|---|---|
+| ⚫ MAINa | `claude-opus-5.5` | `agent, read, search, edit, execute, todo` | `plan-creation`, `gate-protocol` |
+| 🟠 ARCos | `claude-opus-5.5` | `read, search, web` (lecture seule) | `adr-writing`, `plan-phase-execution`, `principes-codage` |
+| 🔵 DEVon | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
+| 🟢 QALvin | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
+| 🟣 DOCly | `claude-sonnet-5.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
 
-La CLI lit `.github/skills/` et `.github/skills/` ; `.github/` gagne à nom identique. Le chargement est fait
-selon pertinence, non de façon déterministe : chaque profil porte une consigne explicite de chargement.
-Les conventions sont projetées en `.github/instructions/<rôle>.instructions.template.md`.
+- **`skills:`** précharge le contenu des skills listées dans le contexte de l'agent ; les autres skills
+  (`.github/skills/`) restent disponibles et chargées selon pertinence.
+- **MAINa** porte `disable-model-invocation: true` : agent principal uniquement (`copilot --agent MAINa` ou
+  `/agent MAINa`), jamais délégué comme sous-agent — ses gates exigent un échange direct avec 👤.
+  `--agent` / `/agent` utilisent le champ `name` (sensible à la casse).
+- **Conventions par rôle** : `.github/instructions/roles/<rôle>.md` (généré par `/init-harness` depuis
+  `<rôle>.template.md`), lu uniquement par l'agent concerné — non chargé automatiquement par Copilot.
+- **Garde-fou** : hook `preToolUse` `.github/hooks/guard.json` → `guard.ps1` (Windows) / `guard.sh` (macOS,
+  Linux) ; refuse les commandes shell destructives listées dans `guard-patterns.txt`. Actif une fois le dossier
+  approuvé (« trusted ») ; `/env` liste les hooks chargés.
 
 ## 🎯 Agents
 
 ### ⚫ [MAINa](./Maina.agent.md) — Maître Orchestrateur
 
-**Quand** : Point d'entrée pour tout travail complexe
+**Quand** : Point d'entrée pour tout travail complexe — lancer `copilot --agent MAINa` ou `/agent MAINa`
 
 Rôle : Comprendre besoin, créer le Plan d'Action, orchestrer workflow strict, imposer validations humaines entre phases.
 
@@ -167,8 +177,9 @@ Tous agents respectent :
 - ⛔ Ne JAMAIS commandes SQL destructives
 - ⛔ Ne JAMAIS `git clean`, `git reset --hard`
 - ⛔ Ne JAMAIS modifier fichiers hors périmètre
-- ⛔ Respect ABSOLU `.copilotignore`
+- ⛔ Respect ABSOLU `.copilotignore` (convention du harnais, non appliquée nativement par Copilot CLI)
 
+Les commandes shell destructives sont refusées par le garde-fou `.github/hooks/guard.json`.
 En cas doute → demander confirmation développeur.
 
 ---
@@ -176,15 +187,17 @@ En cas doute → demander confirmation développeur.
 ## 🚀 Démarrage
 
 ```bash
-# Pour projet simple ou décision rapide
-@ARCos "Conçois architecture pour..."
+# Initiative complète : MAINa comme agent principal de session
+copilot --agent MAINa            # ou, dans une session ouverte : /agent MAINa
 ```
 
-```bash
-# Pour initiative complète : sélectionner l'agent MAINa dans le chat
-@MAINa "Voici besoin : ..."
+```text
+# Agent ciblé depuis la session par défaut (délégation en sous-agent)
+/arcos Conçois une architecture pour …
+/devon Implémente la tâche T2.1 du plan docs/plans/001_….plan.md
+/qalvin Teste le service …
+/docly Mets à jour la doc après …
+/maina-help
 ```
 
-Chaque profil Copilot suit les instructions projet générées et charge explicitement les skills demandées ;
-la sélection finale des skills reste déterminée par la pertinence de la CLI.
-<!-- /copilot-only
+Chaque agent précharge ses skills via `skills:` ; les autres skills restent chargées selon pertinence par la CLI.

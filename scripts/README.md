@@ -23,14 +23,19 @@ Utilitaires PowerShell (compatibles Windows PowerShell 5.1 et PowerShell 7).
 |---|---|---|
 | `agents/*.agent.md` | `agents/*.agent.md` | Frontmatter Copilot **généré** (voir mapping) + corps substitué |
 | `agents/README.md` | `agents/README.md` | Substitution texte |
-| `skills/<nom>/SKILL.md` (+ fichiers support) | `skills/<nom>/…` | Frontmatter réduit à la spec Agent Skills (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) |
+| `skills/<nom>/SKILL.md` (+ fichiers support) | `skills/<nom>/…` | Frontmatter réduit à la spec Agent Skills (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) ; `SKILL.copilot.md`, si présent, remplace `SKILL.md` comme source Copilot (`arcos`, `devon`, `docly`, `maina`, `init-harness`) |
+| `skills/conventions-<rôle>/SKILL.md` | `instructions/roles/<rôle>.template.md` | Frontmatter réduit à `description`, **sans `applyTo`** : lu uniquement par l'agent du rôle (un `*.instructions.md` serait chargé dans toutes les sessions) |
+| `scripts/copilot-assets/**` (hors `.claude/`) | même chemin sous `.github/` | Copie à l'identique : fichiers propres à Copilot sans équivalent Claude (garde-fou `hooks/guard.json`, `guard.ps1`, `guard.sh`, `guard-patterns.txt`) |
 | `instructions/*.md` | `instructions/*.md` | Substitution texte |
 | `prompts/*.prompt.md` | `prompts/*.prompt.md` | Substitution texte |
 | `CLAUDE.md` / `CLAUDE.template.md` | `copilot-instructions.md` / `copilot-instructions.template.md` | Substitution texte |
 | `CHANGELOG.md`, `PLANS.md`, `README.md` | idem | Substitution texte |
 | `QUICK_START_CLAUDE.md` (racine) | `QUICK_START_COPILOT.md` | Substitution texte ; fichier généré |
 
-Fichiers présents dans `.github/{agents,skills,instructions,prompts}` sans source `.claude/` : signalés **ORPHAN** (jamais supprimés).
+Fichiers présents dans `.github/{agents,skills,instructions,prompts,hooks}` sans source : signalés **ORPHAN** (jamais supprimés).
+
+Agents et skills reçoivent en plus : `` `conventions-<rôle>` `` → `` `.github/instructions/roles/<rôle>.md` `` et lien
+`[`.github/README.md`](../README.md)` → `[`.github/agents/README.md`](README.md)` (le README `.github/` n'est pas copié dans les projets).
 
 #### Substitution texte
 
@@ -46,31 +51,40 @@ Contenu visible seulement côté Claude (retiré pour Copilot).
 <!-- copilot-only
 Contenu visible seulement côté Copilot (commentaire masqué côté Claude, déballé pour Copilot).
 -->
+
+<!-- copilot-literal
+Comme copilot-only, mais SANS substitution (texte qui doit nommer Claude, `.claude/CLAUDE.md`…).
+-->
 ```
+
+Les marqueurs en ligne sont acceptés ; l'espace juste après `copilot-only` et avant `-->` est retiré : placer
+l'espace séparateur hors du commentaire (`texte <!-- copilot-only suite -->`).
 
 #### Mapping frontmatter — `copilot-mapping.psd1`
 
 | Clé | Rôle |
 |---|---|
-| `Agents.<Nom>` | Champs Copilot par agent (`model`, `tools`, `agents`, …) — **prioritaires** |
+| `Agents.<Nom>` | Champs Copilot par agent (`model`, `tools`, `skills`, autres champs émis après `model`) — **prioritaires**. MAINa : `disable-model-invocation: true` |
 | `ModelMap` | Alias source `opus` → `claude-opus-5.5`, `sonnet` → `claude-sonnet-5.5` |
 | `ToolMap` | `Read` → `read`, `Grep`/`Glob` → `search`, `WebFetch`/`WebSearch` → `web`, `Edit`/`Write` → `edit`, `Bash` → `execute`, `TodoWrite` → `todo`, `Agent` → `agent` |
 | `DroppedTools` | `AskUserQuestion`, `SendMessage`, `Skill` : avertissement puis non-projection |
 
-Champs Claude-only (`permissionMode`, `skills`, `hooks`, `memory`, `effort`, …) non reportés.
+Champs Claude-only (`permissionMode`, `hooks`, `memory`, `effort`, `color`, …) non reportés.
 
-ARCos est dérivé en `[read, search, web]`, sans écriture, exécution ni délégation. Le champ `agents` de
-MAINa est conservé à titre informatif et n'est pas vérifié. Un modèle inconnu produit un avertissement, un
-repli sur le modèle par défaut et un code de sortie `0` : ce comportement peut produire un faux succès.
+Frontmatter généré, dans l'ordre : `description`, `name`, `model`, champs propres à l'agent (mapping), `tools`,
+`skills`. `skills:` reprend le `skills:` Claude **sans** `conventions-<rôle>` ni doublons `vzw-agents:<skill>` ; la
+CLI `1.0.128-0` précharge ces skills sans restreindre les autres. Une notice « Skills préchargées » (repli : invoquer
+la skill ou lire son `SKILL.md`, conventions → « 📂 Spécificités projet ») est placée en tête du corps, coupée à
+115 colonnes.
 
-La CLI lit `.github/skills/` et `.claude/skills/`; `.github/` est prioritaire à nom identique. Le chargement
-des skills se fait selon pertinence, non de manière déterministe. Chaque profil porte donc une consigne
-explicite de chargement. Les conventions sont projetées dans
-`.github/instructions/<role>.instructions.template.md`.
+ARCos est dérivé en `[read, search, web]`, sans écriture, exécution ni délégation. MAINa n'a pas de champ
+`agents` (inexistant côté Copilot) et porte `disable-model-invocation: true` : agent principal uniquement
+(`copilot --agent MAINa`, `/agent MAINa`). Un modèle inconnu produit un avertissement, un repli sur le modèle
+par défaut et un code de sortie `0` : ce comportement peut produire un faux succès.
 
 ### `Sync-Description.psm1`
 
-Module générateur utilisé par le sync : `ConvertTo-CopilotText`, `New-CopilotAgentContent`, `New-CopilotSkillContent`, `New-CopilotInstructionContent`, `Sync-AgentFile`, `Sync-SkillFile`, `Sync-InstructionFile`, `Sync-StandaloneFile`.
+Module générateur utilisé par le sync : `ConvertTo-CopilotText`, `ConvertTo-CopilotRoleReference`, `New-SkillPreloadNotice`, `New-CopilotAgentContent`, `New-CopilotSkillContent`, `New-CopilotInstructionContent`, `Sync-AgentFile`, `Sync-SkillFile`, `Sync-InstructionFile`, `Sync-StandaloneFile`.
 
 ---
 
@@ -100,11 +114,11 @@ Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `settings.json`, `plans/`,
 .\scripts\package-github.ps1
 ```
 
-Inclus : `.github/agents/`, `skills/`, `instructions/`, `copilot-instructions.template.md`, `CHANGELOG.md`,
-`PLANS.md`, `README.md` · mêmes templates `docs/` · `QUICK_START_COPILOT.md` ·
-`.agents/` si présent localement (skills tiers optionnels).
+Inclus : `.github/agents/`, `skills/`, `instructions/roles/`, `hooks/`, `copilot-instructions.template.md`,
+`CHANGELOG.md`, `PLANS.md`, `README.md` · mêmes templates `docs/` · `QUICK_START_COPILOT.md`.
 
-Dépendance optionnelle : plugin / skills `caveman` (mode de communication) — règles reprises dans les templates.
+Côté Claude, dépendance optionnelle : plugin / skills `caveman` (mode de communication). Côté Copilot : mode
+« concis » neutre, sans `caveman`.
 
 ---
 
