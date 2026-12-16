@@ -17,7 +17,7 @@ cp -r .github/agents .github/skills .github/hooks <votre_projet>/.github/
 mkdir -p <votre_projet>/.github/instructions/roles <votre_projet>/docs/adr
 cp .github/instructions/roles/*.template.md <votre_projet>/.github/instructions/roles/
 cp .github/PLANS.md .github/copilot-instructions.template.md <votre_projet>/.github/
-cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
+cp docs/ARCHITECTURE.copilot.template.md <votre_projet>/docs/
 cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
 ```
 
@@ -162,7 +162,7 @@ A:
 git clone <ce_repo> copilot-templates
 cp -r copilot-templates/.github/* mon-projet/.github/
 mkdir -p mon-projet/docs/adr
-cp copilot-templates/docs/ARCHITECTURE.template.md mon-projet/docs/
+cp copilot-templates/docs/ARCHITECTURE.copilot.template.md mon-projet/docs/
 cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
 ```
 

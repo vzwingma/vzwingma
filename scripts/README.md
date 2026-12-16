@@ -31,6 +31,7 @@ Utilitaires PowerShell (compatibles Windows PowerShell 5.1 et PowerShell 7).
 | `CLAUDE.md` / `CLAUDE.template.md` | `copilot-instructions.md` / `copilot-instructions.template.md` | Substitution texte |
 | `CHANGELOG.md`, `PLANS.md`, `README.md` | idem | Substitution texte |
 | `QUICK_START_CLAUDE.md` (racine) | `QUICK_START_COPILOT.md` | Substitution texte ; fichier généré |
+| `docs/ARCHITECTURE.template.md` (hors `.claude/`) | `docs/ARCHITECTURE.copilot.template.md` | Substitution texte ; fichier généré (chemins Copilot), seul template d'architecture du package Copilot |
 
 Fichiers présents dans `.github/{agents,skills,instructions,prompts,hooks}` sans source : signalés **ORPHAN** (jamais supprimés).
 
@@ -39,7 +40,7 @@ Agents et skills reçoivent en plus : `` `conventions-<rôle>` `` → `` `.githu
 
 #### Substitution texte
 
-Tokens délimités, dans cet ordre : `.claude/` → `.github/` · `QUICK_START_CLAUDE` → `QUICK_START_COPILOT` · `CLAUDE.template.md` → `copilot-instructions.template.md` · `CLAUDE.md` → `copilot-instructions.md` · `Claude Code` → `GitHub Copilot` · mot `Claude` → `Copilot` **sauf** noms de modèles (`Claude Sonnet/Opus/Haiku/Fable`).
+Tokens délimités, dans cet ordre : `.claude/` → `.github/` · `QUICK_START_CLAUDE` → `QUICK_START_COPILOT` · `CLAUDE.template.md` → `copilot-instructions.template.md` · `CLAUDE.md` → `copilot-instructions.md` · `ARCHITECTURE.template.md` → `ARCHITECTURE.copilot.template.md` · `Claude Code` → `GitHub Copilot` · mot `Claude` → `Copilot` **sauf** noms de modèles (`Claude Sonnet/Opus/Haiku/Fable`).
 
 #### Blocs spécifiques plateforme
 

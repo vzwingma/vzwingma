@@ -256,7 +256,7 @@ if (Test-Path $githubAgents) {
         try { [void](Read-Text $guardJson | ConvertFrom-Json) } catch { Add-Err ".github/hooks/guard.json : JSON invalide" }
         $patternsPath = Join-Path $repoRoot '.github\hooks\guard-patterns.txt'
         $patterns = @(if (Test-Path $patternsPath) { (Read-Text $patternsPath) -split "\r?\n" | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') } })
-        if ($patterns.Count -eq 0) { Add-Warn ".github/hooks/guard-patterns.txt : aucun motif — le garde-fou Copilot ne refuse rien" }
+        if ($patterns.Count -eq 0) { Add-Err ".github/hooks/guard-patterns.txt : aucun motif — le garde-fou Copilot ne refuse rien" }
     }
     $claudeSkillDirs = @(Get-ChildItem (Join-Path $claude 'skills') -Directory | Select-Object -ExpandProperty Name)
     $githubSkills    = Join-Path $repoRoot '.github\skills'
