@@ -1,4 +1,4 @@
-# 🏗️ Architecture — Dépôt Transverse Multi-Agents
+# 🏗️ Architecture — PRisMe, dépôt transverse multi-agents
 
 > Architecture et principes de ce dépôt de templates multi-agents (harnais Claude Code, Copilot généré).
 

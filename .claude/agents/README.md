@@ -1,4 +1,4 @@
-# 🤖 Agents Claude — Architecture Multi-Agents
+# 🤖 Agents Claude — PRisMe, architecture multi-agents
 
 Système orchestré de 5 agents spécialisés pour structurer développement via Claude Code.
 

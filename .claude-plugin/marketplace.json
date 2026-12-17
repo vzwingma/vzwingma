@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "vzwingma",
-  "description": "Marketplace personnelle de vzwingma : harnais multi-agents commun à tous les projets.",
+  "description": "Marketplace personnelle de vzwingma : harnais multi-agents PRisMe commun à tous les projets.",
   "owner": { "name": "vzwingma", "url": "https://github.com/vzwingma" },
   "plugins": [
     {
-      "name": "vzw-agents",
+      "name": "prisme",
       "source": "./",
-      "description": "Agents communs MAINa, ARCos, DEVon, QALvin, DOCly + skills d'orchestration et garde-fou.",
+      "description": "PRisMe : agents communs MAINa, ARCos, DEVon, QALvin, DOCly + skills d'orchestration et garde-fou.",
       "category": "development"
     }
   ]

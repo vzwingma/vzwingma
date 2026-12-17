@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "vzw-agents",
-  "displayName": "Harnais multi-agents (MAINa)",
-  "description": "Agents communs MAINa, ARCos, DEVon, QALvin et DOCly, skills d'orchestration (plans d'action, gates humains, ADR) et garde-fou PreToolUse.",
+  "name": "prisme",
+  "displayName": "PRisMe — harnais multi-agents à gates humains",
+  "description": "PRisMe (« PR is Me » : l'humain garde la main). Agents communs MAINa, ARCos, DEVon, QALvin et DOCly, skills d'orchestration (plans d'action, gates humains, ADR) et garde-fou PreToolUse.",
   "author": {
     "name": "vzwingma",
     "url": "https://github.com/vzwingma"
@@ -11,6 +11,7 @@
   "repository": "https://github.com/vzwingma/vzwingma",
   "license": "MIT",
   "keywords": [
+    "prisme",
     "agents",
     "orchestration",
     "multi-agents",

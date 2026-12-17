@@ -181,7 +181,7 @@ Assert-Equal 'sonnet maps to catalog id' 'claude-sonnet-5.5' $sonnetFm['model']
 Assert-True 'alias without map omits model' (-not $unknownFm.Contains('model'))
 
 Write-Host '== Skill preload notice and edge cases'
-Assert-Equal 'conventions and plugin duplicates not projected as skills' 'plan-phase-execution' ((Get-CopilotAgentSkills "${nl}  - conventions-qa${nl}  - plan-phase-execution${nl}  - vzw-agents:plan-phase-execution") -join ',')
+Assert-Equal 'conventions and plugin duplicates not projected as skills' 'plan-phase-execution' ((Get-CopilotAgentSkills "${nl}  - conventions-qa${nl}  - plan-phase-execution${nl}  - prisme:plan-phase-execution") -join ',')
 $notice = New-SkillPreloadNotice -Skills @('plan-phase-execution') -WithConventions
 Assert-Match 'preload notice lists skills' 'Skills pr.charg.es.*plan-phase-execution' ($notice -replace "`n", ' ')
 Assert-Match 'conventions point to project section' 'Sp.cificit.s projet' $notice

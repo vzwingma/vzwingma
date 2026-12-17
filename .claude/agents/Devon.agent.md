@@ -7,9 +7,9 @@ tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill
 skills:
   - conventions-dev
   - plan-phase-execution
-  - vzw-agents:plan-phase-execution
+  - prisme:plan-phase-execution
   - principes-codage
-  - vzw-agents:principes-codage
+  - prisme:principes-codage
 ---
 
 # Instructions agent 🔵 DEVon

@@ -55,7 +55,7 @@ Garde-fous : `hooks/` (`guard.sh` hook `PreToolUse` + `role-boundaries.conf`), `
 <!-- claude-only -->
 ## 🔌 Distribution en plugin
 
-Le dépôt est aussi le plugin Claude Code `vzw-agents` (marketplace `vzwingma`, `.claude-plugin/`) : 5 agents,
+Le dépôt est aussi le plugin Claude Code **PRisMe** (`prisme`) (marketplace `vzwingma`, `.claude-plugin/`) : 5 agents,
 skills génériques (hors `conventions-*`) et hook `guard.sh`. Installation, snippet `settings.json` et cloud :
 [`PLUGIN.md`](../PLUGIN.md).
 

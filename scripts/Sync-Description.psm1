@@ -7,7 +7,7 @@
                derived from the Claude frontmatter, per-agent overrides such as MAINa
                disable-model-invocation from scripts/copilot-mapping.psd1; unmapped Claude tools are
                reported with a warning). Claude `skills:` -> Copilot `skills:` without conventions-<role>
-               (rendered as .github/instructions/roles/<role>.template.md) and without vzw-agents:<skill>
+               (rendered as .github/instructions/roles/<role>.template.md) and without prisme:<skill>
                duplicates, plus a "Skills préchargées" notice at the top of the profile. Other Claude-only
                fields (hooks, memory, effort, color, ...) are dropped; a missing `tools` (= all tools)
                and restrictive fields (disallowedTools, permissionMode) raise a visible warning.
@@ -228,10 +228,10 @@ function Get-CopilotAgentSkills {
     .SYNOPSIS
         Skills projected into the Copilot `skills:` field: Claude `skills:` without `conventions-<role>`
         (rendered as .github/instructions/roles/<role>.template.md, not as skills) and without the
-        plugin-qualified duplicates `vzw-agents:<skill>` (Claude plugin only).
+        plugin-qualified duplicates `prisme:<skill>` (Claude plugin only).
     #>
     param([AllowNull()][string]$Raw)
-    return @(Get-FrontmatterList $Raw | Where-Object { $_ -notlike 'conventions-*' -and $_ -notlike 'vzw-agents:*' })
+    return @(Get-FrontmatterList $Raw | Where-Object { $_ -notlike 'conventions-*' -and $_ -notlike 'prisme:*' })
 }
 
 function New-SkillPreloadNotice {

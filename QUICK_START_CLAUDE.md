@@ -5,10 +5,10 @@ Bienvenue ! Ce dépôt contient les **templates et agents réutilisables** pour 
 ---
 
 <!-- claude-only -->
-## 🔌 Recommandé : installer le plugin `vzw-agents`
+## 🔌 Recommandé : installer le plugin `prisme`
 
 Agents, skills génériques et garde-fou sans copie de fichiers, en local et dans le cloud : voir
-[`PLUGIN.md`](PLUGIN.md). Puis lancer `/vzw-agents:init-harness` dans le projet. La copie manuelle ci-dessous
+[`PLUGIN.md`](PLUGIN.md). Puis lancer `/prisme:init-harness` dans le projet. La copie manuelle ci-dessous
 reste possible.
 
 ---

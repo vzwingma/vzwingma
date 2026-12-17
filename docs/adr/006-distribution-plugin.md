@@ -7,6 +7,7 @@
 **Date :** 2026-12-14
 **Statut :** Acceptée (PR #21 et #22 fusionnées, 2026-12-14)
 **Décideurs :** 👤 Développeur humain
+**Amendement (2026-12-17) :** plugin renommé `vzw-agents` → `prisme` (suite **PRisMe**), choix du 👤 ; décision inchangée.
 
 ---
 

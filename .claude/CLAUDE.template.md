@@ -67,8 +67,8 @@ Pas de parallélisation entre phases séparées par un gate ; possible *au sein*
 <!-- claude-only -->
 🚀 **Lancement** : `claude --agent MAINa` (MAINa agent principal, gates interactifs) ou `/maina <besoin>`.
 Travail ciblé : `/arcos`, `/devon`, `/qalvin`, `/docly` `<demande>` · aide : `/maina-help`.
-Harnais installé comme plugin `vzw-agents` : préfixer agents et commandes (`claude --agent vzw-agents:MAINa`,
-`/vzw-agents:maina`, `/vzw-agents:arcos`…).
+Harnais installé comme plugin `prisme` : préfixer agents et commandes (`claude --agent prisme:MAINa`,
+`/prisme:maina`, `/prisme:arcos`…).
 <!-- /claude-only -->
 <!-- copilot-only
 🚀 **Lancement** : `copilot --agent MAINa` ou `/agent MAINa` (MAINa tourne comme agent principal, pas comme
