@@ -1,4 +1,4 @@
-# 🤖 Agents Copilot — Architecture Multi-Agents
+# 🤖 Agents Copilot — PRisMe, architecture multi-agents
 
 Système orchestré de 5 agents spécialisés pour structurer développement via GitHub Copilot.
 

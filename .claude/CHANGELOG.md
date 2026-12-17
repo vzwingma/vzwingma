@@ -5,6 +5,14 @@
 
 ---
 
+## Renommage PRisMe — 2026-12-17
+
+- Le harnais s'appelle désormais **PRisMe** et le plugin `vzw-agents` devient `prisme` : préfixes `/prisme:…` et
+  `prisme:<Agent>`, installation `prisme@vzwingma`. Migration : [`PLUGIN.md`](../PLUGIN.md). Aucun changement de
+  comportement des agents.
+
+---
+
 <!-- claude-only -->
 ## Synchronisation GitHub Copilot — 2026-12-15
 

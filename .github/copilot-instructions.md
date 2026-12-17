@@ -1,4 +1,4 @@
-# Instructions Copilot — Système Multi-Agents
+# Instructions Copilot — PRisMe, système multi-agents
 
 > Harnais multi-agents pour GitHub Copilot (CLI, app desktop, IDE) : 5 agents, workflow strict à gates humains.
 > Ce fichier décrit **ce dépôt transverse** ; template pour les projets : `.github/copilot-instructions.template.md`.

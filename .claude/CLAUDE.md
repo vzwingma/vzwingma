@@ -1,4 +1,4 @@
-# Instructions Claude — Système Multi-Agents
+# Instructions Claude — PRisMe, système multi-agents
 
 > Harnais multi-agents pour Claude Code (CLI, app desktop, IDE) : 5 agents, workflow strict à gates humains.
 > Ce fichier décrit **ce dépôt transverse** ; template pour les projets : `.claude/CLAUDE.template.md`.

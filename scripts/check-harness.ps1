@@ -86,8 +86,8 @@ foreach ($file in Get-ChildItem (Join-Path $claude 'agents') -Filter '*.agent.md
     elseif ($model -notin $Models -and $model -notmatch '^claude-') { Add-Err "$rel : modèle inconnu '$model'" }
     if (-not $fm.Contains('tools')) { Add-Err "$rel : 'tools' manquant (aucun cloisonnement)" }
     foreach ($s in (Get-ListValue $fm['skills'])) {
-        # 'vzw-agents:<skill>' = same skill when the harness is loaded as the plugin (.claude-plugin/plugin.json)
-        if (($s -replace '^vzw-agents:', '') -notin $skillNames) { Add-Err "$rel : skill préchargé inexistant '$s'" }
+        # 'prisme:<skill>' = same skill when the harness is loaded as the plugin (.claude-plugin/plugin.json)
+        if (($s -replace '^prisme:', '') -notin $skillNames) { Add-Err "$rel : skill préchargé inexistant '$s'" }
     }
 
     $version = $null
@@ -234,7 +234,7 @@ if (Test-Path $githubAgents) {
         if (Test-Path $claudeAgent) {
             $srcParts = Split-Frontmatter (Read-Text $claudeAgent)
             $expectedSkills = @(Get-ListValue (Get-FrontmatterEntries $srcParts.Frontmatter)['skills'] |
-                                Where-Object { $_ -notlike 'conventions-*' -and $_ -notlike 'vzw-agents:*' })
+                                Where-Object { $_ -notlike 'conventions-*' -and $_ -notlike 'prisme:*' })
             $actualSkills = @(if ($fm.Contains('skills')) { Get-ListValue $fm['skills'] })
             if (($expectedSkills -join ',') -cne ($actualSkills -join ',')) {
                 Add-Err "$rel : 'skills' [$($actualSkills -join ', ')] ≠ skills Claude [$($expectedSkills -join ', ')]"

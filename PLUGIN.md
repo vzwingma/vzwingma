@@ -1,22 +1,25 @@
-# 🔌 Plugin Claude Code `vzw-agents`
+# 🔌 PRisMe — plugin Claude Code `prisme`
+
+> **PRisMe** : un prisme décompose la demande en couleurs, une par agent (⚫ MAINa, 🟠 ARCos…), et l'équipe peut
+> grandir sans changer de nom. Lu « **PR is Me** » : la pull request, c'est moi, l'humain garde la main (gates #0→#4).
 
 Ce dépôt (branche `main-ai`) est aussi un **plugin Claude Code** et une **marketplace** :
 
 | Élément | Fichier | Nom |
 |---|---|---|
 | Marketplace | `.claude-plugin/marketplace.json` | `vzwingma` |
-| Plugin | `.claude-plugin/plugin.json` | `vzw-agents` |
+| Plugin | `.claude-plugin/plugin.json` | `prisme` |
 
 Le plugin apporte, sans rien copier dans les projets :
 
-- les 5 agents communs : `vzw-agents:MAINa`, `vzw-agents:ARCos`, `vzw-agents:DEVon`, `vzw-agents:QALvin`, `vzw-agents:DOCly` ;
-- les skills génériques (toutes sauf `conventions-*`) : `/vzw-agents:maina`, `/vzw-agents:arcos`, `/vzw-agents:devon`, `/vzw-agents:qalvin`, `/vzw-agents:docly`,
-  `/vzw-agents:maina-help`, `/vzw-agents:init-harness`, `/vzw-agents:update-harness`, plus les procédures préchargées
+- les 5 agents communs : `prisme:MAINa`, `prisme:ARCos`, `prisme:DEVon`, `prisme:QALvin`, `prisme:DOCly` ;
+- les skills génériques (toutes sauf `conventions-*`) : `/prisme:maina`, `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly`,
+  `/prisme:maina-help`, `/prisme:init-harness`, `/prisme:update-harness`, plus les procédures préchargées
   (`plan-creation`, `plan-phase-execution`, `gate-protocol`, `parallel-guide`, `adr-writing`,
   `principes-codage`) ;
 - le garde-fou `PreToolUse` (`.claude/hooks/hooks.json` → `guard.sh`).
 
-Restent **propres à chaque projet** (créés par `/vzw-agents:init-harness`) : `.claude/CLAUDE.md`, les skills
+Restent **propres à chaque projet** (créés par `/prisme:init-harness`) : `.claude/CLAUDE.md`, les skills
 `conventions-<rôle>`, `docs/ARCHITECTURE.md`, `docs/adr/`, `.claude/PLANS.md` et, si besoin d'adaptation,
 `.claude/hooks/role-boundaries.conf` (sinon celui du plugin s'applique).
 
@@ -24,11 +27,11 @@ Restent **propres à chaque projet** (créés par `/vzw-agents:init-harness`) : 
 
 ```bash
 claude plugin marketplace add vzwingma/vzwingma#main-ai
-claude plugin install vzw-agents@vzwingma
+claude plugin install prisme@vzwingma
 ```
 
 Installation en portée utilisateur : le plugin est actif dans tous les dépôts du poste. Mise à jour :
-`claude plugin update vzw-agents@vzwingma` (ou activer l'auto-update de la marketplace dans `/plugin`).
+`claude plugin update prisme@vzwingma` (ou activer l'auto-update de la marketplace dans `/plugin`).
 
 ## Déclarer le plugin dans un dépôt consommateur
 
@@ -42,27 +45,41 @@ Installation en portée utilisateur : le plugin est actif dans tous les dépôts
     }
   },
   "enabledPlugins": {
-    "vzw-agents@vzwingma": true
+    "prisme@vzwingma": true
   }
 }
 ```
 
 Effet : à l'ouverture du dépôt (dossier approuvé), Claude Code propose la marketplace et active le plugin pour
-tout poste qui l'a installé. Une fois par clone : `claude plugin install vzw-agents@vzwingma --scope project`.
+tout poste qui l'a installé. Une fois par clone : `claude plugin install prisme@vzwingma --scope project`.
 
 ## Sessions cloud (claude.ai/code, projets)
 
 Les sessions cloud hébergées par Anthropic **n'ajoutent pas** les marketplaces déclarées dans
 `extraKnownMarketplaces` d'un dépôt. Pour le cloud, ajouter la marketplace au compte claude.ai :
 [claude.ai/customize/plugins](https://claude.ai/customize/plugins) → **Add** → **Add marketplace** →
-`vzwingma/vzwingma`, puis activer `vzw-agents`. Le plugin est alors synchronisé dans chaque nouvelle session cloud.
+`vzwingma/vzwingma`, puis activer `prisme`. Le plugin est alors synchronisé dans chaque nouvelle session cloud.
 
 ## Lancer
 
-- `claude --agent vzw-agents:MAINa` (ou `claude --agent MAINa` s'il n'y a pas d'ambiguïté) ;
-- ou `/vzw-agents:maina <besoin>` dans une session ;
-- travail ciblé : `/vzw-agents:arcos`, `/vzw-agents:devon`, `/vzw-agents:qalvin`, `/vzw-agents:docly` `<demande>` ;
-- première fois dans un dépôt : `/vzw-agents:init-harness`.
+- `claude --agent prisme:MAINa` (ou `claude --agent MAINa` s'il n'y a pas d'ambiguïté) ;
+- ou `/prisme:maina <besoin>` dans une session ;
+- travail ciblé : `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly` `<demande>` ;
+- première fois dans un dépôt : `/prisme:init-harness`.
+
+## Migrer depuis `vzw-agents` (renommé le 2026-12-17)
+
+Le plugin s'appelait `vzw-agents`. Sur chaque poste et dans chaque projet consommateur :
+
+```bash
+claude plugin uninstall vzw-agents@vzwingma
+claude plugin marketplace update vzwingma
+claude plugin install prisme@vzwingma
+```
+
+- `.claude/settings.json` des projets : `"vzw-agents@vzwingma"` → `"prisme@vzwingma"` dans `enabledPlugins` ;
+- commandes et agents : préfixe `/vzw-agents:` → `/prisme:` (`claude --agent prisme:MAINa`) ;
+- cloud : dans [claude.ai/customize/plugins](https://claude.ai/customize/plugins), désactiver `vzw-agents` et activer `prisme`.
 
 ## Développer le plugin
 

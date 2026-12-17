@@ -73,7 +73,7 @@ l'espace séparateur hors du commentaire (`texte <!-- copilot-only suite -->`).
 Champs Claude-only (`permissionMode`, `hooks`, `memory`, `effort`, `color`, …) non reportés.
 
 Frontmatter généré, dans l'ordre : `description`, `name`, `model`, champs propres à l'agent (mapping), `tools`,
-`skills`. `skills:` reprend le `skills:` Claude **sans** `conventions-<rôle>` ni doublons `vzw-agents:<skill>` ; la
+`skills`. `skills:` reprend le `skills:` Claude **sans** `conventions-<rôle>` ni doublons `prisme:<skill>` ; la
 CLI `1.0.128-0` précharge ces skills sans restreindre les autres. Une notice « Skills préchargées » (repli : invoquer
 la skill ou lire son `SKILL.md`, conventions → « 📂 Spécificités projet ») est placée en tête du corps, coupée à
 115 colonnes.
