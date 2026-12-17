@@ -29,7 +29,8 @@ Utilitaires PowerShell (compatibles Windows PowerShell 5.1 et PowerShell 7).
 | `instructions/*.md` | `instructions/*.md` | Substitution texte |
 | `prompts/*.prompt.md` | `prompts/*.prompt.md` | Substitution texte |
 | `CLAUDE.md` / `CLAUDE.template.md` | `copilot-instructions.md` / `copilot-instructions.template.md` | Substitution texte |
-| `CHANGELOG.md`, `PLANS.md`, `README.md` | idem | Substitution texte |
+| `CHANGELOG.md`, `PLANS.md` | idem | Substitution texte |
+| `README.md` | `README.copilot.md` | Substitution texte ; nom distinct car un `.github/README.md` masquerait le README racine sur GitHub |
 | `QUICK_START_CLAUDE.md` (racine) | `QUICK_START_COPILOT.md` | Substitution texte ; fichier généré |
 | `docs/ARCHITECTURE.template.md` (hors `.claude/`) | `docs/ARCHITECTURE.copilot.template.md` | Substitution texte ; fichier généré (chemins Copilot), seul template d'architecture du package Copilot |
 

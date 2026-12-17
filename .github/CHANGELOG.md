@@ -10,6 +10,9 @@
 - Le harnais s'appelle désormais **PRisMe** et le plugin `vzw-agents` devient `prisme` : préfixes `/prisme:…` et
   `prisme:<Agent>`, installation `prisme@vzwingma`. Migration : [`PLUGIN.md`](../PLUGIN.md). Aucun changement de
   comportement des agents.
+- README racine réécrit (présentation de PRisMe) ; `.github/README.md` corrigé (source de vérité, structure,
+  cible Copilot). Le guide Copilot est généré en `.github/README.copilot.md` : un `.github/README.md` masquait le
+  README racine sur GitHub.
 
 ---
 

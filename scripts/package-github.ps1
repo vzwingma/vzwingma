@@ -8,7 +8,7 @@
     Included:
       - .github/agents/, .github/skills/, .github/instructions/roles/ (role convention templates),
         .github/hooks/ (preToolUse guard)
-      - .github/copilot-instructions.template.md, CHANGELOG.md, PLANS.md, README.md
+      - .github/copilot-instructions.template.md, CHANGELOG.md, PLANS.md, README.copilot.md
       - docs/ARCHITECTURE.copilot.template.md (generated), docs/adr/ADR-TEMPLATE.md, docs/diagrams/
       - QUICK_START_COPILOT.md
 
@@ -53,7 +53,7 @@ $items = @(
     @{ Path = '.github/copilot-instructions.template.md' }
     @{ Path = '.github/CHANGELOG.md' }
     @{ Path = '.github/PLANS.md' }
-    @{ Path = '.github/README.md' }
+    @{ Path = '.github/README.copilot.md' }
     @{ Path = 'docs/ARCHITECTURE.copilot.template.md' }
     @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
     @{ Path = 'docs/diagrams'; Optional = $true }

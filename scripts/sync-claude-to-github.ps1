@@ -17,7 +17,9 @@
       - Legacy      : .claude/instructions/*.md, .claude/prompts/*.prompt.md (if present) -> .github/ same path
       - Root        : .claude/CLAUDE.md                 -> .github/copilot-instructions.md
                       .claude/CLAUDE.template.md        -> .github/copilot-instructions.template.md
-      - Standalone  : CHANGELOG.md, PLANS.md, README.md
+      - Standalone  : CHANGELOG.md, PLANS.md
+                      .claude/README.md                 -> .github/README.copilot.md (a .github/README.md
+                                                           would hide the root README on GitHub)
       - Quick Start : QUICK_START_CLAUDE.md             -> QUICK_START_COPILOT.md
       - Templates   : docs/ARCHITECTURE.template.md     -> docs/ARCHITECTURE.copilot.template.md
 
@@ -142,7 +144,7 @@ $rootMap = @(
     @{ Source = Join-Path $claudeBase 'CLAUDE.template.md'; Target = Join-Path $githubBase 'copilot-instructions.template.md' }
     @{ Source = Join-Path $claudeBase 'CHANGELOG.md';       Target = Join-Path $githubBase 'CHANGELOG.md' }
     @{ Source = Join-Path $claudeBase 'PLANS.md';           Target = Join-Path $githubBase 'PLANS.md' }
-    @{ Source = Join-Path $claudeBase 'README.md';          Target = Join-Path $githubBase 'README.md' }
+    @{ Source = Join-Path $claudeBase 'README.md';          Target = Join-Path $githubBase 'README.copilot.md' }
     @{ Source = Join-Path $repoRoot 'QUICK_START_CLAUDE.md'; Target = Join-Path $repoRoot 'QUICK_START_COPILOT.md' }
     @{ Source = Join-Path $repoRoot 'docs\ARCHITECTURE.template.md'; Target = Join-Path $repoRoot 'docs\ARCHITECTURE.copilot.template.md' }
 )

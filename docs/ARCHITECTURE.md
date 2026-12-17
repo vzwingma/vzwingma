@@ -104,7 +104,9 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 
 ```
 .
-├── README.md                     # Profil GitHub
+├── README.md                     # Présentation de PRisMe (le profil GitHub est sur la branche main)
+├── PLUGIN.md                     # Plugin prisme : installation, cloud, migration
+├── .claude-plugin/               # plugin.json + marketplace.json
 ├── QUICK_START_CLAUDE.md         # Démarrage rapide Claude Code (source)
 ├── QUICK_START_COPILOT.md        # Démarrage rapide Copilot (généré)
 ├── docs/
@@ -123,7 +125,7 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 │   ├── settings.json             # Permissions + hooks de ce dépôt (template : settings.template.json)
 │   ├── CHANGELOG.md · PLANS.md · README.md
 │   └── CLAUDE.md · CLAUDE.template.md
-└── .github/                      # GÉNÉRÉ (agents, skills, instructions, copilot-instructions*.md)
+└── .github/                      # GÉNÉRÉ (agents, skills, instructions, hooks, copilot-instructions*.md, README.copilot.md) ; workflows/ écrits à la main
 ```
 
 ---

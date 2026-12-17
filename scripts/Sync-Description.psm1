@@ -263,7 +263,7 @@ function ConvertTo-CopilotRoleReference {
     .SYNOPSIS
         Agents and skills: a reference to a `conventions-<role>` skill (Claude) becomes the Copilot role
         conventions file `.github/instructions/roles/<role>.md`, and the agents index link points to
-        .github/agents/README.md (.github/README.md is not copied into projects).
+        .github/agents/README.md (the .github/ guide is not copied into projects).
     #>
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Content)
 
